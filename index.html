@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+here<!DOCTYPE html>
 <html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
@@ -245,7 +245,7 @@
       <div class="grid grid-cols-2 bg-white border-b border-cream-200 p-1.5 gap-1.5">
         <button id="tab-btn-products" onclick="switchAdminTab('products')" class="py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 bg-espresso-900 text-white">
           <span>👜 إدارة المنتجات</span>
-          <span id="admin-products-count" class="text-xs bg-gold-500 text-espresso-950 px-2 py-0.5 rounded-full font-bold">15</span>
+          <span id="admin-products-count" class="text-xs bg-gold-500 text-espresso-950 px-2 py-0.5 rounded-full font-bold">18</span>
         </button>
         <button id="tab-btn-whatsapp" onclick="switchAdminTab('whatsapp')" class="py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-600 hover:bg-cream-100">
           <span>💬 رسائل الواتساب</span>
@@ -270,7 +270,7 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
                   <label class="block text-xs font-semibold text-stone-600 mb-1">اسم الشنطة *</label>
-                  <input type="text" id="prod-name" required placeholder="مثال: Twins Classic" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
+                  <input type="text" id="prod-name" required placeholder="مثال: GUCCi Bella" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-stone-600 mb-1">السعر (ج.م) *</label>
@@ -285,11 +285,11 @@
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-stone-600 mb-1">الوصف البسيط *</label>
-                  <input type="text" id="prod-desc" required placeholder="مثال: تصميم عصري وراقي..." class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
+                  <input type="text" id="prod-desc" required placeholder="مثال: شنطة كيوت وشيك تخطف القلب..." class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-stone-600 mb-1">القسم / الفلتر</label>
-                  <input type="text" id="prod-category" value="Twins Classic" placeholder="مثال: Twins Classic" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
+                  <input type="text" id="prod-category" value="GUCCi Bella" placeholder="مثال: GUCCi Bella" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
                 </div>
               </div>
 
@@ -384,6 +384,33 @@
 
   <script>
     const DEFAULT_PRODUCTS = [
+      {
+        id: 'gucci-bella-white',
+        name: 'GUCCi Bella',
+        color: 'اللون الأبيض',
+        description: 'شنطة كيوت وشيك تخطف القلب من أول نظرة، مزودة بميدالية فرو بتديها لمسة من الدلع والتميز، مزودة بحزام قابل للفصل، خفيفة وأنيقة وتليق بخروجاتك اليومية وتكمل اللوك بكل رقة',
+        price: 250,
+        category: 'GUCCi Bella',
+        image: '1000838345.jpg'
+      },
+      {
+        id: 'gucci-bella-black',
+        name: 'GUCCi Bella',
+        color: 'اللون الأسود',
+        description: 'شنطة كيوت وشيك تخطف القلب من أول نظرة، مزودة بميدالية فرو بتديها لمسة من الدلع والتميز، مزودة بحزام قابل للفصل، خفيفة وأنيقة وتليق بخروجاتك اليومية وتكمل اللوك بكل رقة',
+        price: 250,
+        category: 'GUCCi Bella',
+        image: '1000838342.jpg'
+      },
+      {
+        id: 'gucci-bella-tan',
+        name: 'GUCCi Bella',
+        color: 'اللون الجملي',
+        description: 'شنطة كيوت وشيك تخطف القلب من أول نظرة، مزودة بميدالية فرو بتديها لمسة من الدلع والتميز، مزودة بحزام قابل للفصل، خفيفة وأنيقة وتليق بخروجاتك اليومية وتكمل اللوك بكل رقة',
+        price: 250,
+        category: 'GUCCi Bella',
+        image: '1000838348.jpg'
+      },
       {
         id: 'twins-white',
         name: 'Twins Classic',
@@ -868,13 +895,13 @@
       const price = Number(document.getElementById('prod-price').value);
       const color = document.getElementById('prod-color').value.trim();
       const description = document.getElementById('prod-desc').value.trim();
-      const category = document.getElementById('prod-category').value.trim() || 'Twins Classic';
+      const category = document.getElementById('prod-category').value.trim() || 'GUCCi Bella';
       const urlInput = document.getElementById('prod-img-url').value.trim();
 
       let finalImage = uploadedImageBase64 || urlInput;
 
       if (!finalImage) {
-        finalImage = '1000838291.png';
+        finalImage = '1000838345.jpg';
       }
 
       if (editId) {
@@ -936,7 +963,7 @@
     function cancelEditProduct() {
       document.getElementById('product-form').reset();
       document.getElementById('edit-product-id').value = '';
-      document.getElementById('prod-category').value = 'Twins Classic';
+      document.getElementById('prod-category').value = 'GUCCi Bella';
       uploadedImageBase64 = '';
       clearPreviewImage();
 
@@ -1050,4 +1077,4 @@
     });
   </script>
 </body>
-    </html>
+            </html>
