@@ -245,7 +245,7 @@
       <div class="grid grid-cols-2 bg-white border-b border-cream-200 p-1.5 gap-1.5">
         <button id="tab-btn-products" onclick="switchAdminTab('products')" class="py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 bg-espresso-900 text-white">
           <span>👜 إدارة المنتجات</span>
-          <span id="admin-products-count" class="text-xs bg-gold-500 text-espresso-950 px-2 py-0.5 rounded-full font-bold">11</span>
+          <span id="admin-products-count" class="text-xs bg-gold-500 text-espresso-950 px-2 py-0.5 rounded-full font-bold">15</span>
         </button>
         <button id="tab-btn-whatsapp" onclick="switchAdminTab('whatsapp')" class="py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-600 hover:bg-cream-100">
           <span>💬 رسائل الواتساب</span>
@@ -270,26 +270,26 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
                   <label class="block text-xs font-semibold text-stone-600 mb-1">اسم الشنطة *</label>
-                  <input type="text" id="prod-name" required placeholder="مثال: JONES Classic" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
+                  <input type="text" id="prod-name" required placeholder="مثال: Twins Classic" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-stone-600 mb-1">السعر (ج.م) *</label>
-                  <input type="number" id="prod-price" required min="1" placeholder="مثال: 350" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
+                  <input type="number" id="prod-price" required min="1" placeholder="مثال: 250" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
                 </div>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                 <div>
                   <label class="block text-xs font-semibold text-stone-600 mb-1">اللون *</label>
-                  <input type="text" id="prod-color" required placeholder="مثال: اللون الجملى" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
+                  <input type="text" id="prod-color" required placeholder="مثال: اللون الأبيض" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-stone-600 mb-1">الوصف البسيط *</label>
-                  <input type="text" id="prod-desc" required placeholder="مثال: شنطة JONES الأنيقة..." class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
+                  <input type="text" id="prod-desc" required placeholder="مثال: تصميم عصري وراقي..." class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-stone-600 mb-1">القسم / الفلتر</label>
-                  <input type="text" id="prod-category" value="Jones Classic" placeholder="مثال: Jones Classic" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
+                  <input type="text" id="prod-category" value="Twins Classic" placeholder="مثال: Twins Classic" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
                 </div>
               </div>
 
@@ -384,6 +384,42 @@
 
   <script>
     const DEFAULT_PRODUCTS = [
+      {
+        id: 'twins-white',
+        name: 'Twins Classic',
+        color: 'اللون الأبيض',
+        description: 'تصميم عصري وراقي مع شنطة إضافية لإطلالة أنيقة وعملية مع حزام قابل للتعديل',
+        price: 250,
+        category: 'Twins Classic',
+        image: '1000838291.png'
+      },
+      {
+        id: 'twins-black',
+        name: 'Twins Classic',
+        color: 'اللون الأسود',
+        description: 'تصميم عصري وراقي مع شنطة إضافية لإطلالة أنيقة وعملية مع حزام قابل للتعديل',
+        price: 250,
+        category: 'Twins Classic',
+        image: '1000838290.png'
+      },
+      {
+        id: 'twins-brown',
+        name: 'Twins Classic',
+        color: 'اللون البني',
+        description: 'تصميم عصري وراقي مع شنطة إضافية لإطلالة أنيقة وعملية مع حزام قابل للتعديل',
+        price: 250,
+        category: 'Twins Classic',
+        image: '1000838296.png'
+      },
+      {
+        id: 'twins-burgundy',
+        name: 'Twins Classic',
+        color: 'اللون البرجندي',
+        description: 'تصميم عصري وراقي مع شنطة إضافية لإطلالة أنيقة وعملية مع حزام قابل للتعديل',
+        price: 250,
+        category: 'Twins Classic',
+        image: '1000838298.png'
+      },
       {
         id: 'jones-black',
         name: 'Jones Classic',
@@ -832,13 +868,13 @@
       const price = Number(document.getElementById('prod-price').value);
       const color = document.getElementById('prod-color').value.trim();
       const description = document.getElementById('prod-desc').value.trim();
-      const category = document.getElementById('prod-category').value.trim() || 'Jones Classic';
+      const category = document.getElementById('prod-category').value.trim() || 'Twins Classic';
       const urlInput = document.getElementById('prod-img-url').value.trim();
 
       let finalImage = uploadedImageBase64 || urlInput;
 
       if (!finalImage) {
-        finalImage = '1000838284.png';
+        finalImage = '1000838291.png';
       }
 
       if (editId) {
@@ -900,7 +936,7 @@
     function cancelEditProduct() {
       document.getElementById('product-form').reset();
       document.getElementById('edit-product-id').value = '';
-      document.getElementById('prod-category').value = 'Jones Classic';
+      document.getElementById('prod-category').value = 'Twins Classic';
       uploadedImageBase64 = '';
       clearPreviewImage();
 
@@ -1014,4 +1050,4 @@
     });
   </script>
 </body>
-                    </html>
+    </html>
