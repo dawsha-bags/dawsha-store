@@ -52,7 +52,6 @@
       font-family: 'Cormorant Garamond', 'Playfair Display', serif;
       letter-spacing: 0.22em;
     }
-    /* تنسيق الخلفية البيضاء الاحترافية لصور المنتجات */
     .studio-product-stage {
       background-color: #ffffff;
       position: relative;
@@ -66,7 +65,6 @@
     .product-card:hover .studio-product-img {
       transform: scale(1.04);
     }
-    /* شريط تمرير أنيق للوحة التحكم */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -82,7 +80,6 @@
 </head>
 <body class="bg-cream-50 text-espresso-900 antialiased selection:bg-gold-500 selection:text-white">
 
-  <!-- إشعار تفاعلي (Toast Notification) -->
   <div id="toast" class="fixed top-5 right-1/2 translate-x-1/2 z-[100] pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-4">
     <div class="bg-espresso-950 text-cream-50 border border-gold-500/40 px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm font-medium">
       <span id="toast-icon" class="text-gold-400 text-lg">✓</span>
@@ -90,17 +87,13 @@
     </div>
   </div>
 
-  <!-- 1. الشريط العلوي (Announcement Bar) -->
   <div class="bg-espresso-950 text-cream-100 text-center py-2.5 px-4 text-xs sm:text-sm border-b border-white/10 tracking-wide">
     <span>DAWSHA – لفة أناقتك في كل مشوار</span>
   </div>
 
-  <!-- 2. الهيدر والقائمة الرئيسية (Header / Navbar) -->
   <header class="bg-espresso-950 text-cream-50 sticky top-0 z-40 border-b border-white/10 shadow-md">
     <div class="max-w-6xl mx-auto px-4 pt-4 pb-3">
-      <!-- الصف العلوي: اللوجو + أزرار التحكم -->
       <div class="flex items-center justify-between gap-2">
-        <!-- زر لوحة التحكم (إدارة المنتجات والواتساب) -->
         <button onclick="openAdminModal('products')" class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/5 hover:bg-gold-500/20 border border-gold-500/40 text-gold-400 text-xs sm:text-sm font-medium transition active:scale-95" title="إدارة المنتجات ورسائل الواتساب">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
@@ -109,19 +102,16 @@
           <span>لوحة التحكم</span>
         </button>
 
-        <!-- اللوجو في المنتصف -->
         <a href="#home" class="text-center select-none group">
           <h1 class="font-brand text-2xl sm:text-3xl font-semibold text-gold-400 group-hover:text-cream-50 transition">DAWSHA</h1>
           <p class="text-[11px] sm:text-xs text-cream-200/80 -mt-1">دوشه</p>
         </a>
 
-        <!-- زر اكتشفي المجموعة -->
         <a href="#catalog" class="px-3.5 py-2 rounded border border-gold-500/60 text-cream-100 hover:bg-gold-500 hover:text-espresso-950 text-xs sm:text-sm font-medium transition">
           اكتشفي المجموعة
         </a>
       </div>
 
-      <!-- روابط التنقل -->
       <nav class="flex items-center justify-center gap-5 sm:gap-8 mt-4 pt-2.5 border-t border-white/5 text-xs sm:text-sm text-cream-200/90">
         <a href="#home" class="hover:text-gold-400 transition">الرئيسية</a>
         <a href="#catalog" class="hover:text-gold-400 transition">تسوقي الشنط</a>
@@ -131,9 +121,7 @@
     </div>
   </header>
 
-  <!-- 3. البانر الرئيسي (Hero Section) -->
   <section id="home" class="relative bg-gradient-to-b from-espresso-950 via-[#1b1612] to-[#231d17] text-cream-50 overflow-hidden py-16 sm:py-24 px-5">
-    <!-- خطوط هندسية ذهبية خفيفة في الخلفية مطابقة للصورة -->
     <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-25" viewBox="0 0 800 600" fill="none" preserveAspectRatio="none">
       <path d="M520 -50 C 340 120, 320 420, 460 650" stroke="#b38b4d" stroke-width="1.5" />
       <path d="M560 -50 C 380 120, 360 420, 500 650" stroke="#b38b4d" stroke-width="0.6" stroke-dasharray="4 4" />
@@ -157,9 +145,7 @@
     </div>
   </section>
 
-  <!-- 4. قسم الكتالوج والمنتجات (CURATED FOR YOU) -->
   <section id="catalog" class="py-14 sm:py-20 px-3 sm:px-6 max-w-6xl mx-auto">
-    <!-- عنوان القسم -->
     <div class="text-center mb-8">
       <p class="font-brand text-xs sm:text-sm uppercase tracking-[0.28em] text-gold-500 mb-2">
         CURATED FOR YOU
@@ -172,12 +158,8 @@
       </p>
     </div>
 
-    <!-- أزرار الفلترة -->
-    <div id="category-filters" class="grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center gap-2.5 max-w-2xl mx-auto mb-4">
-      <!-- يتم توليد الفلاتر تلقائياً بواسطة JS -->
-    </div>
+    <div id="category-filters" class="grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center gap-2.5 max-w-2xl mx-auto mb-4"></div>
 
-    <!-- شريط البحث -->
     <div class="max-w-2xl mx-auto mb-8">
       <div class="relative">
         <input
@@ -193,19 +175,14 @@
       </div>
     </div>
 
-    <!-- شبكة المنتجات (Product Grid) -->
-    <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
-      <!-- يتم عرض كروت المنتجات هنا -->
-    </div>
+    <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6"></div>
 
-    <!-- حالة عدم وجود نتائج -->
     <div id="empty-state" class="hidden text-center py-14 bg-white rounded-2xl border border-cream-200 mt-4">
       <p class="text-stone-500 text-base mb-3">مفيش شنط مطابقة لبحثك حالياً</p>
       <button onclick="resetFilters()" class="text-gold-600 underline text-sm font-medium">عرض كل الشنط</button>
     </div>
   </section>
 
-  <!-- 5. قسم فلسفة البراند (OUR PHILOSOPHY) -->
   <section id="philosophy" class="bg-cream-100 py-16 sm:py-24 px-5 text-center border-t border-cream-200/70">
     <div class="max-w-2xl mx-auto">
       <p class="font-brand text-xs sm:text-sm uppercase tracking-[0.28em] text-gold-500 mb-3">
@@ -220,7 +197,6 @@
     </div>
   </section>
 
-  <!-- 6. الفوتر (Footer) -->
   <footer class="bg-espresso-950 text-cream-200 py-14 px-5 text-center">
     <div class="max-w-4xl mx-auto">
       <h3 class="font-brand text-2xl sm:text-3xl font-semibold text-gold-400 mb-2">DAWSHA</h3>
@@ -242,7 +218,6 @@
     </div>
   </footer>
 
-  <!-- 7. زر الواتساب العائم أسفل اليسار -->
   <button
     onclick="openWhatsAppGeneral()"
     class="fixed bottom-5 left-5 z-40 bg-wa-600 hover:bg-wa-700 text-white px-5 py-3 rounded-full shadow-xl flex items-center gap-2 text-xs sm:text-sm font-medium transition transform hover:scale-105 active:scale-95"
@@ -250,17 +225,11 @@
     <span>واتساب · تواصلي معانا</span>
   </button>
 
-  <!-- ========================================================= -->
-  <!-- لوحة التحكم لإدارة المنتجات ورسائل الواتساب (Admin Modal) -->
-  <!-- ========================================================= -->
   <div id="admin-modal" class="fixed inset-0 z-50 hidden">
-    <!-- خلفية معتمة -->
     <div onclick="closeAdminModal()" class="absolute inset-0 bg-espresso-950/75 backdrop-blur-sm transition-opacity"></div>
 
-    <!-- نافذة لوحة التحكم -->
     <div class="relative z-10 max-w-3xl mx-auto h-full sm:h-[90vh] sm:my-[5vh] bg-cream-50 sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-gold-500/30">
       
-      <!-- رأس لوحة التحكم -->
       <div class="bg-espresso-950 text-cream-50 px-5 py-4 flex items-center justify-between border-b border-white/10">
         <div class="flex items-center gap-2.5">
           <span class="w-2.5 h-2.5 rounded-full bg-gold-400 animate-pulse"></span>
@@ -273,7 +242,6 @@
         </button>
       </div>
 
-      <!-- تبويبات لوحة التحكم -->
       <div class="grid grid-cols-2 bg-white border-b border-cream-200 p-1.5 gap-1.5">
         <button id="tab-btn-products" onclick="switchAdminTab('products')" class="py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 bg-espresso-900 text-white">
           <span>👜 إدارة المنتجات</span>
@@ -284,13 +252,10 @@
         </button>
       </div>
 
-      <!-- محتوى لوحة التحكم القابل للتمرير -->
       <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
 
-        <!-- التبويب الأول: إدارة المنتجات -->
         <div id="admin-tab-products" class="space-y-6">
           
-          <!-- نموذج إضافة / تعديل منتج -->
           <div class="bg-white p-4 sm:p-5 rounded-2xl border border-cream-200 shadow-sm">
             <div class="flex items-center justify-between mb-4">
               <h4 id="form-title" class="font-bold text-espresso-900 text-base">➕ إضافة منتج جديد</h4>
@@ -328,19 +293,16 @@
                 </div>
               </div>
 
-              <!-- قسم الصورة مع خلفية بيضاء احترافية -->
               <div class="bg-cream-50 p-3.5 rounded-xl border border-cream-200 space-y-3">
                 <label class="block text-xs font-semibold text-espresso-900">صورة المنتج (تُعرض تلقائياً على خلفية بيضاء نقية ✨)</label>
                 
                 <div class="flex flex-col sm:flex-row items-center gap-4">
-                  <!-- معاينة حية للصورة على خلفية بيضاء -->
                   <div class="w-24 h-24 rounded-xl bg-white border border-cream-200 flex items-center justify-center p-2 shrink-0 shadow-inner overflow-hidden">
                     <img id="prod-img-preview" src="" alt="معاينة" class="max-h-full max-w-full object-contain studio-product-img hidden" />
                     <span id="prod-img-placeholder" class="text-[11px] text-stone-400 text-center">معاينة الخلفية البيضاء</span>
                   </div>
 
                   <div class="flex-1 w-full space-y-2.5">
-                    <!-- رفع صورة من الموبايل أو الكمبيوتر -->
                     <label class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-white border border-dashed border-gold-500 text-gold-600 hover:bg-gold-500/5 cursor-pointer text-xs sm:text-sm font-medium transition">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
@@ -349,7 +311,6 @@
                       <input type="file" id="prod-file-input" accept="image/*" onchange="handleImageUpload(event)" class="hidden" />
                     </label>
 
-                    <!-- أو رابط صورة -->
                     <input type="url" id="prod-img-url" oninput="previewImageUrl(this.value)" placeholder="أو الصقي رابط الصورة هنا (اختياري)..." class="w-full rounded-lg bg-white border border-cream-200 px-3 py-2 text-xs focus:border-gold-500 outline-none" />
                   </div>
                 </div>
@@ -361,7 +322,6 @@
             </form>
           </div>
 
-          <!-- قائمة المنتجات الحالية للحذف أو التعديل -->
           <div class="bg-white p-4 sm:p-5 rounded-2xl border border-cream-200 shadow-sm">
             <div class="flex items-center justify-between mb-4">
               <h4 class="font-bold text-espresso-900 text-base">📦 المنتجات المعروضة حالياً</h4>
@@ -370,14 +330,11 @@
               </button>
             </div>
 
-            <div id="admin-products-list" class="divide-y divide-cream-100">
-              <!-- يتم تعبئتها بواسطة JS -->
-            </div>
+            <div id="admin-products-list" class="divide-y divide-cream-100"></div>
           </div>
 
         </div>
 
-        <!-- التبويب الثاني: التحكم في رسائل الواتساب -->
         <div id="admin-tab-whatsapp" class="hidden space-y-5">
           <div class="bg-white p-4 sm:p-6 rounded-2xl border border-cream-200 shadow-sm space-y-5">
             <div>
@@ -385,14 +342,12 @@
               <p class="text-xs text-stone-500">حددي رقم الواتساب اللي هيستقبل الطلبات، وصيغة الرسالة التلقائية اللي بتتبعت لما العميلة تضغط "اطلبيها واتساب".</p>
             </div>
 
-            <!-- رقم الواتساب -->
             <div>
               <label class="block text-xs font-bold text-espresso-900 mb-1.5">رقم الواتساب (بكود الدولة بدون +)</label>
               <input type="tel" id="wa-phone-input" dir="ltr" placeholder="201286760004" class="w-full text-left rounded-xl border border-cream-200 px-4 py-3 text-sm font-mono focus:border-wa-600 outline-none" />
               <p class="text-[11px] text-stone-400 mt-1">مثال لمصر: يبدأ بـ 20 متبوعاً برقم الموبايل (مثلاً: 201012345678)</p>
             </div>
 
-            <!-- قالب رسالة طلب المنتج -->
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                 <label class="text-xs font-bold text-espresso-900">صيغة رسالة طلب المنتج ("اطلبيها واتساب")</label>
@@ -407,17 +362,14 @@
               <textarea id="wa-order-template" rows="5" oninput="updateWaPreview()" class="w-full rounded-xl border border-cream-200 p-3.5 text-sm leading-relaxed focus:border-wa-600 outline-none"></textarea>
             </div>
 
-            <!-- رسالة الزر العائم -->
             <div>
               <label class="block text-xs font-bold text-espresso-900 mb-1.5">رسالة زر "واتساب · تواصلي معانا" العام</label>
               <textarea id="wa-general-template" rows="2" class="w-full rounded-xl border border-cream-200 p-3.5 text-sm focus:border-wa-600 outline-none"></textarea>
             </div>
 
-            <!-- معاينة شكل الرسالة على الواتساب -->
             <div class="bg-[#e5ddd5] p-4 rounded-xl border border-stone-300">
               <p class="text-[11px] font-bold text-stone-600 mb-2">📱 معاينة الرسالة كما ستصلك على واتساب:</p>
-              <div class="bg-[#dcf8c6] text-espresso-900 p-3 rounded-xl rounded-tr-none shadow-sm text-xs sm:text-sm whitespace-pre-line leading-relaxed max-w-md" id="wa-live-preview">
-              </div>
+              <div class="bg-[#dcf8c6] text-espresso-900 p-3 rounded-xl rounded-tr-none shadow-sm text-xs sm:text-sm whitespace-pre-line leading-relaxed max-w-md" id="wa-live-preview"></div>
             </div>
 
             <button onclick="saveWhatsAppSettings()" class="w-full py-3.5 rounded-xl bg-wa-600 hover:bg-wa-700 text-white font-bold text-sm transition shadow-md">
@@ -432,7 +384,6 @@
 
   <script>
     const DEFAULT_PRODUCTS = [
-      // منتج PRADA بألوانه الأربعة المرفقة
       {
         id: 'prada-beige',
         name: 'PRADA',
@@ -469,8 +420,6 @@
         category: 'PRADA',
         image: '1000838286.png'
       },
-
-      // المنتجات الموجودة مسبقاً (مجموعة الفراشة كما هي)
       {
         id: 'bag-white',
         name: 'شنطة كروس بتصميم الفراشة',
@@ -528,7 +477,6 @@
       };
     }
 
-    // حالة التطبيق (State)
     const savedProductsRaw = JSON.parse(localStorage.getItem('dawsha_products'));
     let products = savedProductsRaw
       ? savedProductsRaw.map(normalizeProduct)
@@ -538,7 +486,6 @@
     let searchQuery = '';
     let uploadedImageBase64 = '';
 
-    // حفظ البيانات في المتصفح
     function persistData() {
       try {
         localStorage.setItem('dawsha_products', JSON.stringify(products));
@@ -548,7 +495,6 @@
       }
     }
 
-    // إظهار إشعار أنيق
     function showToast(message, icon = '✓') {
       const toast = document.getElementById('toast');
       document.getElementById('toast-message').textContent = message;
@@ -561,7 +507,6 @@
       }, 2800);
     }
 
-    // رسم أزرار الفلاتر
     function renderFilters() {
       const container = document.getElementById('category-filters');
       const categories = [...new Set(products.map(p => p.category).filter(Boolean))];
@@ -583,7 +528,7 @@
         const isActive = activeCategory === cat;
         html += `
           <button
-            onclick="setCategory('${cat.replace(/'/g, "\\'")}')"
+            onclick="setCategory('${cat.replace(/'/g, "\'")}')"
             class="py-2.5 px-6 rounded text-xs sm:text-sm font-medium transition border ${
               isActive
                 ? 'bg-espresso-900 text-white border-espresso-900 shadow-sm'
@@ -620,13 +565,11 @@
     function buildProductCardHtml(product) {
       return `
         <article class="product-card bg-white border border-cream-200/90 rounded-sm overflow-hidden flex flex-col justify-between shadow-[0_2px_12px_rgba(24,21,18,0.03)] hover:shadow-[0_10px_28px_rgba(24,21,18,0.08)] transition duration-300">
-          <!-- رأس الكارت باسم البراند -->
           <div>
             <div class="py-3 text-center border-b border-cream-100 bg-white">
               <span class="font-brand text-base sm:text-lg font-semibold text-gold-500 tracking-[0.25em]">DAWSHA</span>
             </div>
 
-            <!-- صورة المنتج على خلفية بيضاء نقية كأنها تصوير استوديو -->
             <div class="studio-product-stage aspect-square w-full p-4 sm:p-6 flex items-center justify-center bg-white">
               <img
                 src="${product.image}"
@@ -636,20 +579,17 @@
               />
             </div>
 
-            <!-- تفاصيل المنتج: خانة اللون مستقلة ثم الوصف البسيط تحتها -->
             <div class="px-3 sm:px-5 pt-2.5 pb-4 text-center space-y-2">
               <h3 class="font-bold text-espresso-900 text-sm sm:text-base leading-snug">
                 ${product.name}
               </h3>
 
-              <!-- خانة اللون -->
               <div class="bg-cream-50 border border-cream-200/90 rounded-md px-2.5 py-1.5">
                 <p class="text-[11px] sm:text-xs font-semibold text-gold-600">
                   ${product.color}
                 </p>
               </div>
 
-              <!-- خانة الوصف البسيط -->
               <div class="bg-white border border-cream-200/70 rounded-md px-2.5 py-1.5">
                 <p class="text-stone-500 text-[11px] sm:text-xs leading-relaxed">
                   ${product.description}
@@ -658,7 +598,6 @@
             </div>
           </div>
 
-          <!-- السعر وزر اطلبيها واتساب -->
           <div class="px-3 sm:px-5 pb-4 pt-1 flex items-center justify-between gap-2">
             <span class="font-bold text-gold-600 text-sm sm:text-base whitespace-nowrap">
               ${product.price} ج.م
@@ -674,7 +613,6 @@
       `;
     }
 
-    // رسم كروت المنتجات في الواجهة الرئيسية مع فصل كل منتج مستقل في خانة خاصة فوق المنتجات الحالية
     function renderProducts() {
       const grid = document.getElementById('products-grid');
       const emptyState = document.getElementById('empty-state');
@@ -698,7 +636,6 @@
 
       emptyState.classList.add('hidden');
 
-      // تجميع المنتجات حسب المنتج المستقل (الاسم / الفئة) ليظهر كل منتج مستقل في خانة خاصة فوق المنتجات الموجودة
       const grouped = [];
       const groupMap = new Map();
 
@@ -737,7 +674,6 @@
       }).join('');
     }
 
-    // إرسال طلب المنتج على واتساب بالصيغة المخصصة
     function orderProductWhatsApp(productId) {
       const product = products.find(p => p.id === productId);
       if (!product) return;
@@ -760,7 +696,6 @@
       window.open(url, '_blank');
     }
 
-    // فتح واتساب للرسالة العامة
     function openWhatsAppGeneral() {
       const cleanPhone = (waSettings.phone || '').replace(/[^0-9]/g, '');
       if (!cleanPhone) {
@@ -772,9 +707,6 @@
       window.open(url, '_blank');
     }
 
-    // ==========================================
-    // وظائف لوحة التحكم (Admin Panel Functions)
-    // ==========================================
     function openAdminModal(tab = 'products') {
       document.getElementById('admin-modal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
@@ -808,14 +740,12 @@
       }
     }
 
-    // معالجة رفع الصورة من الجهاز
     function handleImageUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
 
       const reader = new FileReader();
       reader.onload = function(e) {
-        // ضغط الصورة وتثبيتها على خلفية بيضاء نقية عبر Canvas
         const img = new Image();
         img.onload = function() {
           const canvas = document.createElement('canvas');
@@ -824,11 +754,9 @@
           canvas.height = size;
           const ctx = canvas.getContext('2d');
 
-          // تعبئة الخلفية باللون الأبيض النقي
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(0, 0, size, size);
 
-          // رسم الصورة في المنتصف مع الحفاظ على الأبعاد
           const scale = Math.min((size * 0.85) / img.width, (size * 0.85) / img.height);
           const w = img.width * scale;
           const h = img.height * scale;
@@ -870,7 +798,6 @@
       placeholder.classList.remove('hidden');
     }
 
-    // إضافة أو حفظ تعديل منتج
     function saveProduct(event) {
       event.preventDefault();
       const editId = document.getElementById('edit-product-id').value;
@@ -922,7 +849,6 @@
       renderAdminProductsList();
     }
 
-    // تجهيز النموذج لتعديل منتج موجود
     function editProduct(id) {
       const product = products.find(p => p.id === id);
       if (!product) return;
@@ -956,7 +882,6 @@
       document.getElementById('cancel-edit-btn').classList.add('hidden');
     }
 
-    // حذف منتج
     function deleteProduct(id) {
       products = products.filter(p => p.id !== id);
       persistData();
@@ -975,7 +900,6 @@
       showToast('تمت استعادة المنتجات الافتراضية بنجاح');
     }
 
-    // عرض قائمة المنتجات داخل لوحة التحكم
     function renderAdminProductsList() {
       const list = document.getElementById('admin-products-list');
       document.getElementById('admin-products-count').textContent = products.length;
@@ -1011,9 +935,6 @@
       `).join('');
     }
 
-    // ==========================================
-    // إعدادات الواتساب (WhatsApp Settings)
-    // ==========================================
     function loadWhatsAppSettingsToForm() {
       document.getElementById('wa-phone-input').value = waSettings.phone;
       document.getElementById('wa-order-template').value = waSettings.orderTemplate;
@@ -1060,11 +981,10 @@
       showToast('تم حفظ رقم ورسائل الواتساب بنجاح 💬');
     }
 
-    // تشغيل التطبيق عند التحميل
     window.addEventListener('DOMContentLoaded', () => {
       renderFilters();
       renderProducts();
     });
   </script>
 </body>
-</html>
+  </html>
