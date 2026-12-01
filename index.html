@@ -432,7 +432,25 @@
 
   <script>
     const DEFAULT_PRODUCTS = [
-      // منتج PRADA المستقل بألوانه الأربعة فوق المنتجات الحالية
+      // منتج PRADA بألوانه الأربعة المرفقة
+      {
+        id: 'prada-beige',
+        name: 'PRADA',
+        color: 'اللون البيج',
+        description: 'شنطة كروس - مزودة بحزام قابل للفصل وخامة جلد ناعمة بلمسة أنيقة',
+        price: 380,
+        category: 'PRADA',
+        image: '1000838287.png'
+      },
+      {
+        id: 'prada-white',
+        name: 'PRADA',
+        color: 'اللون الأبيض',
+        description: 'شنطة كروس - مزودة بحزام قابل للفصل بتصميم راقٍ وخامة عملية',
+        price: 380,
+        category: 'PRADA',
+        image: '1000838288.png'
+      },
       {
         id: 'prada-brown',
         name: 'PRADA',
@@ -440,16 +458,7 @@
         description: 'شنطة كروس - مزودة بحزام قابل للفصل وخامة جلد ناعمة بكورة فرو أنيقة',
         price: 380,
         category: 'PRADA',
-        image: '1000838233.jpg'
-      },
-      {
-        id: 'prada-white',
-        name: 'PRADA',
-        color: 'اللون الأبيض',
-        description: 'شنطة كروس - مزودة بحزام قابل للفصل بتصميم أنيق وجلد ناعم',
-        price: 380,
-        category: 'PRADA',
-        image: '1000838201_2.jpg'
+        image: '1000838285.png'
       },
       {
         id: 'prada-black',
@@ -458,16 +467,7 @@
         description: 'شنطة كروس - مزودة بحزام قابل للفصل ومناسبة لكل مشوار',
         price: 380,
         category: 'PRADA',
-        image: '1000838188_2.jpg'
-      },
-      {
-        id: 'prada-beige',
-        name: 'PRADA',
-        color: 'اللون البيج',
-        description: 'شنطة كروس - مزودة بحزام قابل للفصل بتفاصيل هادئة وعملية',
-        price: 380,
-        category: 'PRADA',
-        image: '1000838204_2.jpg'
+        image: '1000838286.png'
       },
 
       // المنتجات الموجودة مسبقاً (مجموعة الفراشة كما هي)
@@ -884,7 +884,7 @@
       let finalImage = uploadedImageBase64 || urlInput;
 
       if (!finalImage) {
-        finalImage = '1000838233.jpg';
+        finalImage = '1000838287.png';
       }
 
       if (editId) {
@@ -1067,4 +1067,4 @@
     });
   </script>
 </body>
-  </html>
+</html>
