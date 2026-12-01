@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAWSHA | دوشه - لفة أناقتك في كل مشوار</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: {
+              950: '#14110f',
+              900: '#181512',
+              800: '#241e19',
+            },
+            gold: {
+              400: '#c59b5f',
+              500: '#b38b4d',
+              600: '#8c6d3f',
+            },
+            cream: {
+              50: '#faf8f5',
+              100: '#f2ede4',
+              200: '#e6dfd3',
+            },
+            wa: {
+              600: '#1b7a43',
+              700: '#156235',
+            }
+          },
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            serifLuxury: ['"Cormorant Garamond"', '"Playfair Display"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #faf8f5;
+      color: #181512;
+      overflow-x: hidden;
+    }
+    .font-brand {
+      font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+      letter-spacing: 0.22em;
+    }
+    .studio-product-stage {
+      background-color: #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+    .studio-product-img {
+      background-color: #ffffff;
+      mix-blend-mode: multiply;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .product-card:hover .studio-product-img {
+      transform: scale(1.04);
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #faf8f5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c59b5f;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-cream-50 text-espresso-900 antialiased selection:bg-gold-500 selection:text-white">
+
+  <div id="toast" class="fixed top-5 right-1/2 translate-x-1/2 z-[100] pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-4">
+    <div class="bg-espresso-950 text-cream-50 border border-gold-500/40 px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm font-medium">
+      <span id="toast-icon" class="text-gold-400 text-lg">✓</span>
+      <span id="toast-message">تم الحفظ بنجاح</span>
+    </div>
+  </div>
+
+  <div class="bg-espresso-950 text-cream-100 text-center py-2.5 px-4 text-xs sm:text-sm border-b border-white/10 tracking-wide">
+    <span>DAWSHA – لفة أناقتك في كل مشوار</span>
+  </div>
+
+  <header class="bg-espresso-950 text-cream-50 sticky top-0 z-40 border-b border-white/10 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 pt-4 pb-3">
+      <div class="flex items-center justify-between gap-2">
+        <button onclick="openAdminModal('products')" class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/5 hover:bg-gold-500/20 border border-gold-500/40 text-gold-400 text-xs sm:text-sm font-medium transition active:scale-95" title="إدارة المنتجات ورسائل الواتساب">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+          </svg>
+          <span>لوحة التحكم</span>
+        </button>
+
+        <a href="#home" class="text-center select-none group">
+          <h1 class="font-brand text-2xl sm:text-3xl font-semibold text-gold-400 group-hover:text-cream-50 transition">DAWSHA</h1>
+          <p class="text-[11px] sm:text-xs text-cream-200/80 -mt-1">دوشه</p>
+        </a>
+
+        <a href="#catalog" class="px-3.5 py-2 rounded border border-gold-500/60 text-cream-100 hover:bg-gold-500 hover:text-espresso-950 text-xs sm:text-sm font-medium transition">
+          اكتشفي المجموعة
+        </a>
+      </div>
+
+      <nav class="flex items-center justify-center gap-5 sm:gap-8 mt-4 pt-2.5 border-t border-white/5 text-xs sm:text-sm text-cream-200/90">
+        <a href="#home" class="hover:text-gold-400 transition">الرئيسية</a>
+        <a href="#catalog" class="hover:text-gold-400 transition">تسوقي الشنط</a>
+        <a href="#philosophy" class="hover:text-gold-400 transition">عن دوشه</a>
+        <button onclick="openWhatsAppGeneral()" class="hover:text-gold-400 transition">تواصلي معانا</button>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home" class="relative bg-gradient-to-b from-espresso-950 via-[#1b1612] to-[#231d17] text-cream-50 overflow-hidden py-16 sm:py-24 px-5">
+    <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-25" viewBox="0 0 800 600" fill="none" preserveAspectRatio="none">
+      <path d="M520 -50 C 340 120, 320 420, 460 650" stroke="#b38b4d" stroke-width="1.5" />
+      <path d="M560 -50 C 380 120, 360 420, 500 650" stroke="#b38b4d" stroke-width="0.6" stroke-dasharray="4 4" />
+    </svg>
+
+    <div class="relative max-w-4xl mx-auto text-right sm:text-center">
+      <p class="font-brand text-xs sm:text-sm uppercase tracking-[0.28em] text-gold-400 mb-3">
+        THE DAWSHA COLLECTION
+      </p>
+      <h2 class="font-brand text-4xl sm:text-6xl font-semibold text-white mb-5 tracking-[0.18em]">
+        DAWSHA
+      </h2>
+      <p class="text-cream-200/90 text-base sm:text-lg leading-relaxed max-w-xl sm:mx-auto mb-8 font-normal">
+        كل مشوار وله تفاصيله.. اختاري الشنطة اللي تلم حاجتك وتكمل أناقتك. اكتشفي اختيارات دوشه.
+      </p>
+      <div class="flex sm:justify-center">
+        <a href="#catalog" class="inline-block bg-gold-500 hover:bg-gold-400 text-espresso-950 font-semibold px-8 py-3.5 rounded shadow-lg transition transform active:scale-95 text-sm sm:text-base">
+          تصفحي المجموعة
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog" class="py-14 sm:py-20 px-3 sm:px-6 max-w-6xl mx-auto">
+    <div class="text-center mb-8">
+      <p class="font-brand text-xs sm:text-sm uppercase tracking-[0.28em] text-gold-500 mb-2">
+        CURATED FOR YOU
+      </p>
+      <h2 class="text-3xl sm:text-4xl font-bold text-espresso-900 mb-2">
+        اختاري دوشتك
+      </h2>
+      <p id="catalog-subtitle" class="text-stone-500 text-sm sm:text-base">
+        تشكيلة شنط DAWSHA المتاحة بألوان متعددة
+      </p>
+    </div>
+
+    <div id="category-filters" class="grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center gap-2.5 max-w-2xl mx-auto mb-4"></div>
+
+    <div class="max-w-2xl mx-auto mb-8">
+      <div class="relative">
+        <input
+          type="text"
+          id="search-input"
+          oninput="handleSearch(this.value)"
+          placeholder="دوري على شنطتك..."
+          class="w-full bg-white border border-cream-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 rounded-lg py-3 px-4 pr-10 text-sm text-espresso-900 placeholder-stone-400 outline-none transition shadow-sm"
+        />
+        <svg class="w-4 h-4 text-stone-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+      </div>
+    </div>
+
+    <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6"></div>
+
+    <div id="empty-state" class="hidden text-center py-14 bg-white rounded-2xl border border-cream-200 mt-4">
+      <p class="text-stone-500 text-base mb-3">مفيش شنط مطابقة لبحثك حالياً</p>
+      <button onclick="resetFilters()" class="text-gold-600 underline text-sm font-medium">عرض كل الشنط</button>
+    </div>
+  </section>
+
+  <section id="philosophy" class="bg-cream-100 py-16 sm:py-24 px-5 text-center border-t border-cream-200/70">
+    <div class="max-w-2xl mx-auto">
+      <p class="font-brand text-xs sm:text-sm uppercase tracking-[0.28em] text-gold-500 mb-3">
+        OUR PHILOSOPHY
+      </p>
+      <h2 class="text-3xl sm:text-4xl font-bold text-espresso-900 mb-5">
+        كل مشوار وله دوشته
+      </h2>
+      <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+        في Dawsha بنحب التفاصيل اللي بتفرق. اخترنا نبدأ بعالم الشنط علشان نكون جزء من لفتك وأناقتك في كل خروجة.
+      </p>
+    </div>
+  </section>
+
+  <footer class="bg-espresso-950 text-cream-200 py-14 px-5 text-center">
+    <div class="max-w-4xl mx-auto">
+      <h3 class="font-brand text-2xl sm:text-3xl font-semibold text-gold-400 mb-2">DAWSHA</h3>
+      <p class="text-stone-400 text-xs sm:text-sm mb-3">دوشه | لفة أناقتك في كل مشوار</p>
+      <p class="text-stone-400 text-xs mb-7">
+        الدفع عند الاستلام متاح · تفاصيل الشحن تُحدد عند تأكيد الطلب
+      </p>
+
+      <div class="flex items-center justify-center gap-6 text-xs sm:text-sm text-cream-100 mb-8">
+        <a href="#catalog" class="hover:text-gold-400 transition">تسوقي</a>
+        <button onclick="openWhatsAppGeneral()" class="hover:text-gold-400 transition">واتساب</button>
+        <a href="#home" class="hover:text-gold-400 transition">الرئيسية</a>
+        <button onclick="openAdminModal('products')" class="text-gold-400/80 hover:text-gold-400 transition">الإدارة</button>
+      </div>
+
+      <div class="border-t border-white/10 pt-6 text-[11px] text-stone-500">
+        DAWSHA. All rights reserved 2026 ©
+      </div>
+    </div>
+  </footer>
+
+  <button
+    onclick="openWhatsAppGeneral()"
+    class="fixed bottom-5 left-5 z-40 bg-wa-600 hover:bg-wa-700 text-white px-5 py-3 rounded-full shadow-xl flex items-center gap-2 text-xs sm:text-sm font-medium transition transform hover:scale-105 active:scale-95"
+  >
+    <span>واتساب · تواصلي معانا</span>
+  </button>
+
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeAdminModal()" class="absolute inset-0 bg-espresso-950/75 backdrop-blur-sm transition-opacity"></div>
+
+    <div class="relative z-10 max-w-3xl mx-auto h-full sm:h-[90vh] sm:my-[5vh] bg-cream-50 sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-gold-500/30">
+      <div class="bg-espresso-950 text-cream-50 px-5 py-4 flex items-center justify-between border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-gold-400 animate-pulse"></span>
+          <h3 class="font-bold text-base sm:text-lg">لوحة تحكم متجر DAWSHA</h3>
+        </div>
+        <button onclick="closeAdminModal()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-cream-100 transition" aria-label="إغلاق">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 bg-white border-b border-cream-200 p-1.5 gap-1.5">
+        <button id="tab-btn-products" onclick="switchAdminTab('products')" class="py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 bg-espresso-900 text-white">
+          <span>👜 إدارة المنتجات</span>
+          <span id="admin-products-count" class="text-xs bg-gold-500 text-espresso-950 px-2 py-0.5 rounded-full font-bold">0</span>
+        </button>
+        <button id="tab-btn-whatsapp" onclick="switchAdminTab('whatsapp')" class="py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-600 hover:bg-cream-100">
+          <span>💬 رسائل الواتساب</span>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
+        <div id="admin-tab-products" class="space-y-6">
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-cream-200 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h4 id="form-title" class="font-bold text-espresso-900 text-base">➕ إضافة منتج جديد</h4>
+              <button id="cancel-edit-btn" onclick="cancelEditProduct()" class="hidden text-xs text-red-600 hover:underline font-medium">
+                إلغاء التعديل
+              </button>
+            </div>
+
+            <form id="product-form" onsubmit="saveProduct(event)" class="space-y-4">
+              <input type="hidden" id="edit-product-id" value="" />
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-xs font-semibold text-stone-600 mb-1">اسم الشنطة *</label>
+                  <input type="text" id="prod-name" required placeholder="مثال: PRADA" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-600 mb-1">السعر (ج.م) *</label>
+                  <input type="number" id="prod-price" required min="1" placeholder="مثال: 380" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-xs font-semibold text-stone-600 mb-1">اللون والتفاصيل *</label>
+                  <input type="text" id="prod-details" required placeholder="مثال: اللون: بني · جلد ناعم" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-600 mb-1">القسم / الفلتر</label>
+                  <input type="text" id="prod-category" value="PRADA" placeholder="مثال: PRADA" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
+                </div>
+              </div>
+
+              <div class="bg-cream-50 p-3.5 rounded-xl border border-cream-200 space-y-3">
+                <label class="block text-xs font-semibold text-espresso-900">صورة المنتج (تُعرض تلقائياً على خلفية بيضاء نقية ✨)</label>
+                
+                <div class="flex flex-col sm:flex-row items-center gap-4">
+                  <div class="w-24 h-24 rounded-xl bg-white border border-cream-200 flex items-center justify-center p-2 shrink-0 shadow-inner overflow-hidden">
+                    <img id="prod-img-preview" src="" alt="معاينة" class="max-h-full max-w-full object-contain studio-product-img hidden" />
+                    <span id="prod-img-placeholder" class="text-[11px] text-stone-400 text-center">معاينة الخلفية البيضاء</span>
+                  </div>
+
+                  <div class="flex-1 w-full space-y-2.5">
+                    <label class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-white border border-dashed border-gold-500 text-gold-600 hover:bg-gold-500/5 cursor-pointer text-xs sm:text-sm font-medium transition">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                      </svg>
+                      <span>اختاري صورة من جهازك</span>
+                      <input type="file" id="prod-file-input" accept="image/*" onchange="handleImageUpload(event)" class="hidden" />
+                    </label>
+
+                    <input type="url" id="prod-img-url" oninput="previewImageUrl(this.value)" placeholder="أو الصقي رابط الصورة هنا (اختياري)..." class="w-full rounded-lg bg-white border border-cream-200 px-3 py-2 text-xs focus:border-gold-500 outline-none" />
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" id="save-prod-btn" class="w-full py-3 rounded-xl bg-espresso-900 hover:bg-gold-600 text-white font-semibold text-sm transition shadow-md">
+                حفظ وإضافة للمتجر
+              </button>
+            </form>
+          </div>
+
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-cream-200 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h4 class="font-bold text-espresso-900 text-base">📦 المنتجات المعروضة حالياً</h4>
+              <button onclick="resetDefaultProducts()" class="text-xs text-stone-500 hover:text-gold-600 underline">
+                استعادة المنتجات الافتراضية
+              </button>
+            </div>
+
+            <div id="admin-products-list" class="divide-y divide-cream-100"></div>
+          </div>
+        </div>
+
+        <div id="admin-tab-whatsapp" class="hidden space-y-5">
+          <div class="bg-white p-4 sm:p-6 rounded-2xl border border-cream-200 shadow-sm space-y-5">
+            <div>
+              <h4 class="font-bold text-espresso-900 text-base mb-1">⚙️ إعدادات التواصل ورسائل الواتساب</h4>
+              <p class="text-xs text-stone-500">حددي رقم الواتساب اللي هيستقبل الطلبات، وصيغة الرسالة التلقائية اللي بتتبعت لما العميلة تضغط "اطلبيها واتساب".</p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-espresso-900 mb-1.5">رقم الواتساب (بكود الدولة بدون +)</label>
+              <input type="tel" id="wa-phone-input" dir="ltr" placeholder="201286760004" class="w-full text-left rounded-xl border border-cream-200 px-4 py-3 text-sm font-mono focus:border-wa-600 outline-none" />
+              <p class="text-[11px] text-stone-400 mt-1">مثال لمصر: يبدأ بـ 20 متبوعاً برقم الموبايل (مثلاً: 201012345678)</p>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <label class="text-xs font-bold text-espresso-900">صيغة رسالة طلب المنتج ("اطلبيها واتساب")</label>
+                <div class="flex items-center gap-1.5 text-[11px]">
+                  <span class="text-stone-400">إدراج تلقائي:</span>
+                  <button type="button" onclick="insertTag('{اسم_المنتج}')" class="px-2 py-0.5 rounded bg-cream-100 hover:bg-gold-500/20 text-gold-600 font-semibold border border-gold-500/30">+ اسم المنتج</button>
+                  <button type="button" onclick="insertTag('{التفاصيل}')" class="px-2 py-0.5 rounded bg-cream-100 hover:bg-gold-500/20 text-gold-600 font-semibold border border-gold-500/30">+ اللون/التفاصيل</button>
+                  <button type="button" onclick="insertTag('{السعر}')" class="px-2 py-0.5 rounded bg-cream-100 hover:bg-gold-500/20 text-gold-600 font-semibold border border-gold-500/30">+ السعر</button>
+                </div>
+              </div>
+              <textarea id="wa-order-template" rows="4" oninput="updateWaPreview()" class="w-full rounded-xl border border-cream-200 p-3.5 text-sm leading-relaxed focus:border-wa-600 outline-none"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-espresso-900 mb-1.5">رسالة زر "واتساب · تواصلي معانا" العام</label>
+              <textarea id="wa-general-template" rows="2" class="w-full rounded-xl border border-cream-200 p-3.5 text-sm focus:border-wa-600 outline-none"></textarea>
+            </div>
+
+            <div class="bg-[#e5ddd5] p-4 rounded-xl border border-stone-300">
+              <p class="text-[11px] font-bold text-stone-600 mb-2">📱 معاينة الرسالة كما ستصلك على واتساب:</p>
+              <div class="bg-[#dcf8c6] text-espresso-900 p-3 rounded-xl rounded-tr-none shadow-sm text-xs sm:text-sm whitespace-pre-line leading-relaxed max-w-md" id="wa-live-preview"></div>
+            </div>
+
+            <button onclick="saveWhatsAppSettings()" class="w-full py-3.5 rounded-xl bg-wa-600 hover:bg-wa-700 text-white font-bold text-sm transition shadow-md">
+              حفظ إعدادات الواتساب
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_PRODUCTS = [];
+    const DEFAULT_WA_SETTINGS = {
+      phone: '201286760004',
+      orderTemplate: 'مرحباً DAWSHA ✨\nأرغب في طلب شنطة: {اسم_المنتج}\nالتفاصيل: {التفاصيل}\nالسعر: {السعر} ج.م',
+      generalMessage: 'مرحباً DAWSHA ✨ أود الاستفسار عن المجموعة المتاحة.'
+    };
+
+    const STORAGE_KEYS = {
+      PRODUCTS: 'dawsha_store_products_v2',
+      WA: 'dawsha_store_wa_settings_v2'
+    };
+
+    let products = [];
+    let waSettings = { ...DEFAULT_WA_SETTINGS };
+    let activeCategory = 'الكل';
+    let searchQuery = '';
+    let currentUploadedImage = '';
+
+    function loadState() {
+      try {
+        const savedProds = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+        products = savedProds ? JSON.parse(savedProds) : [...DEFAULT_PRODUCTS];
+      } catch (e) {
+        products = [...DEFAULT_PRODUCTS];
+      }
+
+      try {
+        const savedWa = localStorage.getItem(STORAGE_KEYS.WA);
+        waSettings = savedWa ? { ...DEFAULT_WA_SETTINGS, ...JSON.parse(savedWa) } : { ...DEFAULT_WA_SETTINGS };
+      } catch (e) {
+        waSettings = { ...DEFAULT_WA_SETTINGS };
+      }
+    }
+
+    function saveProductsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
+      } catch (e) {
+        showToast('تنبيه: مساحة التخزين ممتلئة، يُفضل استخدام صور بحجم أصغر', '⚠️');
+      }
+    }
+
+    function saveWaToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.WA, JSON.stringify(waSettings));
+      } catch (e) {}
+    }
+
+    function renderFilters() {
+      const container = document.getElementById('category-filters');
+      const dynamicCats = Array.from(new Set(products.map(p => (p.category || p.name || '').trim()).filter(Boolean)));
+      const categories = ['الكل', ...dynamicCats];
+
+      if (!categories.includes(activeCategory)) {
+        activeCategory = 'الكل';
+      }
+
+      container.innerHTML = categories.map(cat => {
+        const isActive = activeCategory === cat;
+        const activeClasses = 'bg-espresso-900 text-white border-espresso-900 shadow-sm';
+        const inactiveClasses = 'bg-white text-espresso-900 border-cream-200 hover:border-gold-500';
+        return `
+          <button
+            onclick="selectCategory('${escapeHtml(cat)}')"
+            class="px-5 py-2.5 rounded-lg border text-xs sm:text-sm font-semibold transition ${isActive ? activeClasses : inactiveClasses}"
+          >
+            ${escapeHtml(cat)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderFilters();
+      renderProducts();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      renderProducts();
+    }
+
+    function resetFilters() {
+      activeCategory = 'الكل';
+      searchQuery = '';
+      const searchEl = document.getElementById('search-input');
+      if (searchEl) searchEl.value = '';
+      renderFilters();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const emptyState = document.getElementById('empty-state');
+
+      const filtered = products.filter(prod => {
+        const catValue = (prod.category || prod.name || '').trim();
+        const matchesCat = activeCategory === 'الكل' || catValue === activeCategory;
+        const matchesSearch =
+          !searchQuery ||
+          (prod.name || '').toLowerCase().includes(searchQuery) ||
+          (prod.details || '').toLowerCase().includes(searchQuery) ||
+          catValue.toLowerCase().includes(searchQuery);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(prod => `
+        <article class="product-card bg-white rounded-xl border border-cream-200/90 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+          <div class="studio-product-stage aspect-square flex items-center justify-center p-4 border-b border-cream-100">
+            ${
+              prod.image
+                ? `<img src="${prod.image}" alt="${escapeHtml(prod.name)}" class="studio-product-img max-h-full max-w-full object-contain" />`
+                : `<div class="text-stone-300 text-xs">DAWSHA</div>`
+            }
+          </div>
+          <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between text-right">
+            <div>
+              <h3 class="font-brand text-base sm:text-lg font-semibold text-espresso-900 tracking-wider">${escapeHtml(prod.name)}</h3>
+              <p class="text-xs text-stone-500 mt-1 line-clamp-2">${escapeHtml(prod.details)}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-cream-100 flex items-center justify-between gap-2">
+              <span class="text-sm sm:text-base font-bold text-gold-600">${Number(prod.price || 0)} ج.م</span>
+              <button
+                onclick="orderOnWhatsApp('${escapeHtml(prod.id)}')"
+                class="bg-wa-600 hover:bg-wa-700 text-white text-xs font-semibold px-3 py-2 rounded-lg transition active:scale-95"
+              >
+                اطلبيها واتساب
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openAdminModal(tab = 'products') {
+      document.getElementById('admin-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      switchAdminTab(tab);
+      renderAdminProductsList();
+      loadWaForm();
+    }
+
+    function closeAdminModal() {
+      document.getElementById('admin-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function switchAdminTab(tab) {
+      const prodTab = document.getElementById('admin-tab-products');
+      const waTab = document.getElementById('admin-tab-whatsapp');
+      const prodBtn = document.getElementById('tab-btn-products');
+      const waBtn = document.getElementById('tab-btn-whatsapp');
+
+      if (tab === 'products') {
+        prodTab.classList.remove('hidden');
+        waTab.classList.add('hidden');
+        prodBtn.className = 'py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 bg-espresso-900 text-white';
+        waBtn.className = 'py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-600 hover:bg-cream-100';
+      } else {
+        prodTab.classList.add('hidden');
+        waTab.classList.remove('hidden');
+        waBtn.className = 'py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 bg-espresso-900 text-white';
+        prodBtn.className = 'py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-600 hover:bg-cream-100';
+        updateWaPreview();
+      }
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxDim = 800;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > height && width > maxDim) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          } else if (height > maxDim) {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, width, height);
+          ctx.drawImage(img, 0, 0, width, height);
+
+          currentUploadedImage = canvas.toDataURL('image/jpeg', 0.85);
+          document.getElementById('prod-img-url').value = '';
+          setImagePreview(currentUploadedImage);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function previewImageUrl(url) {
+      currentUploadedImage = '';
+      setImagePreview(url.trim());
+    }
+
+    function setImagePreview(src) {
+      const preview = document.getElementById('prod-img-preview');
+      const placeholder = document.getElementById('prod-img-placeholder');
+      if (src) {
+        preview.src = src;
+        preview.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      } else {
+        preview.src = '';
+        preview.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+      }
+    }
+
+    function saveProduct(event) {
+      event.preventDefault();
+      const editId = document.getElementById('edit-product-id').value;
+      const name = document.getElementById('prod-name').value.trim();
+      const price = Number(document.getElementById('prod-price').value);
+      const details = document.getElementById('prod-details').value.trim();
+      const category = document.getElementById('prod-category').value.trim() || name;
+      const urlVal = document.getElementById('prod-img-url').value.trim();
+
+      let finalImage = currentUploadedImage || urlVal;
+      if (!finalImage && editId) {
+        const existing = products.find(p => p.id === editId);
+        if (existing) finalImage = existing.image;
+      }
+
+      if (editId) {
+        products = products.map(p =>
+          p.id === editId ? { ...p, name, price, details, category, image: finalImage } : p
+        );
+        showToast('تم تحديث بيانات المنتج بنجاح');
+      } else {
+        const newProd = {
+          id: 'prod-' + Date.now(),
+          name,
+          price,
+          details,
+          category,
+          image: finalImage
+        };
+        products.unshift(newProd);
+        showToast('تمت إضافة المنتج للمتجر بنجاح');
+      }
+
+      saveProductsToStorage();
+      cancelEditProduct();
+      renderFilters();
+      renderProducts();
+      renderAdminProductsList();
+    }
+
+    function startEditProduct(id) {
+      const prod = products.find(p => p.id === id);
+      if (!prod) return;
+
+      document.getElementById('edit-product-id').value = prod.id;
+      document.getElementById('prod-name').value = prod.name;
+      document.getElementById('prod-price').value = prod.price;
+      document.getElementById('prod-details').value = prod.details;
+      document.getElementById('prod-category').value = prod.category || prod.name;
+      document.getElementById('form-title').textContent = '✏️ تعديل المنتج';
+      document.getElementById('save-prod-btn').textContent = 'حفظ التعديلات';
+      document.getElementById('cancel-edit-btn').classList.remove('hidden');
+
+      if (prod.image && prod.image.startsWith('data:')) {
+        currentUploadedImage = prod.image;
+        document.getElementById('prod-img-url').value = '';
+      } else {
+        currentUploadedImage = '';
+        document.getElementById('prod-img-url').value = prod.image || '';
+      }
+      setImagePreview(prod.image || '');
+    }
+
+    function cancelEditProduct() {
+      document.getElementById('product-form').reset();
+      document.getElementById('edit-product-id').value = '';
+      document.getElementById('form-title').textContent = '➕ إضافة منتج جديد';
+      document.getElementById('save-prod-btn').textContent = 'حفظ وإضافة للمتجر';
+      document.getElementById('cancel-edit-btn').classList.add('hidden');
+      currentUploadedImage = '';
+      setImagePreview('');
+    }
+
+    function deleteProduct(id) {
+      products = products.filter(p => p.id !== id);
+      saveProductsToStorage();
+      renderFilters();
+      renderProducts();
+      renderAdminProductsList();
+      showToast('تم حذف المنتج');
+    }
+
+    function resetDefaultProducts() {
+      products = [...DEFAULT_PRODUCTS];
+      saveProductsToStorage();
+      cancelEditProduct();
+      renderFilters();
+      renderProducts();
+      renderAdminProductsList();
+      showToast('تمت استعادة المنتجات الافتراضية');
+    }
+
+    function renderAdminProductsList() {
+      const listEl = document.getElementById('admin-products-list');
+      const countEl = document.getElementById('admin-products-count');
+      if (countEl) countEl.textContent = products.length;
+
+      if (products.length === 0) {
+        listEl.innerHTML = '<p class="text-xs text-stone-400 text-center py-6">لا توجد منتجات معروضة حالياً</p>';
+        return;
+      }
+
+      listEl.innerHTML = products.map(prod => `
+        <div class="py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-12 h-12 rounded-lg bg-white border border-cream-200 flex items-center justify-center p-1 shrink-0">
+              ${
+                prod.image
+                  ? `<img src="${prod.image}" alt="${escapeHtml(prod.name)}" class="max-h-full max-w-full object-contain studio-product-img" />`
+                  : `<span class="text-[10px] text-stone-300">DAWSHA</span>`
+              }
+            </div>
+            <div class="min-w-0">
+              <p class="font-bold text-sm text-espresso-900 truncate">${escapeHtml(prod.name)}</p>
+              <p class="text-xs text-stone-500 truncate">${escapeHtml(prod.details)} · <span class="text-gold-600 font-semibold">${Number(prod.price || 0)} ج.م</span></p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="startEditProduct('${escapeHtml(prod.id)}')" class="px-2.5 py-1.5 rounded-lg bg-cream-100 hover:bg-gold-500/20 text-espresso-900 text-xs font-semibold transition">تعديل</button>
+            <button onclick="deleteProduct('${escapeHtml(prod.id)}')" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold transition">حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function loadWaForm() {
+      document.getElementById('wa-phone-input').value = waSettings.phone || '';
+      document.getElementById('wa-order-template').value = waSettings.orderTemplate || '';
+      document.getElementById('wa-general-template').value = waSettings.generalMessage || '';
+      updateWaPreview();
+    }
+
+    function insertTag(tag) {
+      const textarea = document.getElementById('wa-order-template');
+      const start = textarea.selectionStart || 0;
+      const end = textarea.selectionEnd || 0;
+      const val = textarea.value;
+      textarea.value = val.slice(0, start) + tag + val.slice(end);
+      textarea.focus();
+      updateWaPreview();
+    }
+
+    function updateWaPreview() {
+      const tpl = document.getElementById('wa-order-template').value;
+      const sampleProd = products[0] || {
+        name: 'PRADA',
+        details: 'اللون: بني · جلد ناعم',
+        price: 380
+      };
+      const previewText = tpl
+        .replace(/\{اسم_المنتج\}/g, sampleProd.name)
+        .replace(/\{التفاصيل\}/g, sampleProd.details)
+        .replace(/\{السعر\}/g, sampleProd.price);
+      document.getElementById('wa-live-preview').textContent = previewText;
+    }
+
+    function saveWhatsAppSettings() {
+      const cleanPhone = document.getElementById('wa-phone-input').value.replace(/[^0-9]/g, '');
+      waSettings = {
+        phone: cleanPhone || DEFAULT_WA_SETTINGS.phone,
+        orderTemplate: document.getElementById('wa-order-template').value.trim() || DEFAULT_WA_SETTINGS.orderTemplate,
+        generalMessage: document.getElementById('wa-general-template').value.trim() || DEFAULT_WA_SETTINGS.generalMessage
+      };
+      saveWaToStorage();
+      showToast('تم حفظ إعدادات الواتساب بنجاح');
+    }
+
+    function orderOnWhatsApp(id) {
+      const prod = products.find(p => p.id === id);
+      if (!prod) return;
+      const msg = (waSettings.orderTemplate || DEFAULT_WA_SETTINGS.orderTemplate)
+        .replace(/\{اسم_المنتج\}/g, prod.name)
+        .replace(/\{التفاصيل\}/g, prod.details)
+        .replace(/\{السعر\}/g, prod.price);
+      const phone = (waSettings.phone || DEFAULT_WA_SETTINGS.phone).replace(/[^0-9]/g, '');
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function openWhatsAppGeneral() {
+      const phone = (waSettings.phone || DEFAULT_WA_SETTINGS.phone).replace(/[^0-9]/g, '');
+      const msg = waSettings.generalMessage || DEFAULT_WA_SETTINGS.generalMessage;
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function showToast(message, icon = '✓') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('opacity-0', '-translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-4');
+      }, 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    loadState();
+    renderFilters();
+    renderProducts();
+    renderAdminProductsList();
+  </script>
+</body>
+</html>
