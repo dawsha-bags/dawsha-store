@@ -266,4 +266,1164 @@
             onwheel="handleZoomWheel(event)"
             onpointerdown="handleZoomPointerDown(event)"
             onpointermove="handleZoomPointerMove(event)"
-            onpointerup="handleZoomPointerUp(
+            onpointerup="handleZoomPointerUp(event)"
+            onpointercancel="handleZoomPointerUp(event)"
+          >
+            <img
+              id="modal-product-img"
+              src=""
+              alt=""
+              draggable="false"
+              class="max-h-full max-w-full object-contain select-none transition-transform duration-150 ease-out"
+            />
+
+            <span id="zoom-percent-badge" class="absolute top-3 right-3 bg-espresso-950/80 text-gold-400 text-[11px] font-bold px-2.5 py-1 rounded-full pointer-events-none">
+              100%
+            </span>
+          </div>
+
+          <div class="mt-3.5 flex items-center justify-between gap-2">
+            <p class="text-[11px] text-stone-500">
+              كبّري وصغّري واسحبي الصورة لرؤية التفاصيل
+            </p>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="zoomOut()" class="w-9 h-9 rounded-lg bg-cream-100 hover:bg-gold-500/20 border border-cream-200 text-espresso-900 font-bold text-base flex items-center justify-center transition active:scale-95" title="تصغير">
+                −
+              </button>
+              <button type="button" onclick="resetZoom()" class="px-2.5 h-9 rounded-lg bg-cream-100 hover:bg-gold-500/20 border border-cream-200 text-espresso-900 text-xs font-semibold transition active:scale-95" title="إعادة الحجم الطبيعي">
+                أصلي
+              </button>
+              <button type="button" onclick="zoomIn()" class="w-9 h-9 rounded-lg bg-cream-100 hover:bg-gold-500/20 border border-cream-200 text-espresso-900 font-bold text-base flex items-center justify-center transition active:scale-95" title="تكبير">
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-7 flex flex-col justify-between bg-cream-50">
+          <div class="space-y-4">
+            <div class="inline-block bg-white border border-cream-200 px-3 py-1 rounded-full text-xs font-semibold text-gold-600">
+              <span id="modal-product-category">المجموعة</span>
+            </div>
+
+            <h3 id="modal-product-name" class="text-2xl sm:text-3xl font-bold text-espresso-900 leading-snug">
+              اسم الشنطة
+            </h3>
+
+            <div class="bg-white border border-cream-200 rounded-xl p-3.5">
+              <span class="block text-[11px] text-stone-400 mb-0.5">اللون</span>
+              <p id="modal-product-color" class="text-sm sm:text-base font-bold text-gold-600">
+                اللون
+              </p>
+            </div>
+
+            <div class="bg-white border border-cream-200 rounded-xl p-3.5">
+              <span class="block text-[11px] text-stone-400 mb-1">الوصف</span>
+              <p id="modal-product-desc" class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                وصف الشنطة
+              </p>
+            </div>
+
+            <div class="bg-white border border-cream-200 rounded-xl p-3.5 flex items-center justify-between">
+              <span class="text-xs text-stone-500 font-medium">السعر</span>
+              <span id="modal-product-price" class="text-xl sm:text-2xl font-bold text-gold-600">
+                0 ج.م
+              </span>
+            </div>
+          </div>
+
+          <div class="pt-6 mt-6 border-t border-cream-200 space-y-2.5">
+            <button
+              id="modal-wa-order-btn"
+              type="button"
+              class="w-full py-3.5 px-5 rounded-xl bg-wa-600 hover:bg-wa-700 text-white font-bold text-sm sm:text-base shadow-lg transition active:scale-95 flex items-center justify-center gap-2"
+            >
+              <span>اطلبي هذا اللون واتساب</span>
+            </button>
+            <button
+              type="button"
+              onclick="closeProductDetailModal()"
+              class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-cream-100 border border-cream-200 text-stone-600 text-xs sm:text-sm font-medium transition"
+            >
+              الرجوع لتصفح باقي الألوان
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- لوحة التحكم لإدارة المنتجات ورسائل الواتساب -->
+  <!-- ========================================================= -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeAdminModal()" class="absolute inset-0 bg-espresso-950/75 backdrop-blur-sm transition-opacity"></div>
+
+    <div class="relative z-10 max-w-3xl mx-auto h-full sm:h-[90vh] sm:my-[5vh] bg-cream-50 sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-gold-500/30">
+      <div class="bg-espresso-950 text-cream-50 px-5 py-4 flex items-center justify-between border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-gold-400 animate-pulse"></span>
+          <h3 class="font-bold text-base sm:text-lg">لوحة تحكم متجر DAWSHA</h3>
+        </div>
+        <button onclick="closeAdminModal()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-cream-100 transition" aria-label="إغلاق">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 bg-white border-b border-cream-200 p-1.5 gap-1.5">
+        <button id="tab-btn-products" onclick="switchAdminTab('products')" class="py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 bg-espresso-900 text-white">
+          <span>👜 إدارة المنتجات</span>
+          <span id="admin-products-count" class="text-xs bg-gold-500 text-espresso-950 px-2 py-0.5 rounded-full font-bold">0</span>
+        </button>
+        <button id="tab-btn-whatsapp" onclick="switchAdminTab('whatsapp')" class="py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-600 hover:bg-cream-100">
+          <span>💬 رسائل الواتساب</span>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
+        <div id="admin-tab-products" class="space-y-6">
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-cream-200 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h4 id="form-title" class="font-bold text-espresso-900 text-base">➕ إضافة منتج جديد</h4>
+              <button id="cancel-edit-btn" onclick="cancelEditProduct()" class="hidden text-xs text-red-600 hover:underline font-medium">
+                إلغاء التعديل
+              </button>
+            </div>
+
+            <form id="product-form" onsubmit="saveProduct(event)" class="space-y-4">
+              <input type="hidden" id="edit-product-id" value="" />
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-xs font-semibold text-stone-600 mb-1">اسم الشنطة *</label>
+                  <input type="text" id="prod-name" required placeholder="مثال: PRADA classic" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-600 mb-1">السعر (ج.م) *</label>
+                  <input type="number" id="prod-price" required min="1" placeholder="مثال: 380" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                <div>
+                  <label class="block text-xs font-semibold text-stone-600 mb-1">اللون *</label>
+                  <input type="text" id="prod-color" required placeholder="مثال: اللون الجملي" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-600 mb-1">الوصف البسيط *</label>
+                  <input type="text" id="prod-desc" required placeholder="مثال: شنطة كروس - مزودة بحزام قابل للفصل" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-600 mb-1">المجموعة / الفلتر *</label>
+                  <input type="text" id="prod-category" list="collections-datalist" value="PRADA classic" required placeholder="اختاري أو اكتبي اسم المجموعة" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
+                  <datalist id="collections-datalist">
+                    <option value="Butterfly"></option>
+                    <option value="PRADA classic"></option>
+                    <option value="Jones Classic"></option>
+                    <option value="Twins Classic"></option>
+                    <option value="Gucci Bella"></option>
+                    <option value="ROYAL BRADA"></option>
+                    <option value="Princess Diamond"></option>
+                  </datalist>
+                </div>
+              </div>
+
+              <div class="bg-cream-50 p-3.5 rounded-xl border border-cream-200 space-y-3">
+                <label class="block text-xs font-semibold text-espresso-900">صورة المنتج (تُعرض تلقائياً على خلفية بيضاء نقية ✨)</label>
+                
+                <div class="flex flex-col sm:flex-row items-center gap-4">
+                  <div class="w-24 h-24 rounded-xl bg-white border border-cream-200 flex items-center justify-center p-2 shrink-0 shadow-inner overflow-hidden">
+                    <img id="prod-img-preview" src="" alt="معاينة" class="max-h-full max-w-full object-contain studio-product-img hidden" />
+                    <span id="prod-img-placeholder" class="text-[11px] text-stone-400 text-center">معاينة الخلفية البيضاء</span>
+                  </div>
+
+                  <div class="flex-1 w-full space-y-2.5">
+                    <label class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-white border border-dashed border-gold-500 text-gold-600 hover:bg-gold-500/5 cursor-pointer text-xs sm:text-sm font-medium transition">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                      </svg>
+                      <span>اختاري صورة من جهازك</span>
+                      <input type="file" id="prod-file-input" accept="image/*" onchange="handleImageUpload(event)" class="hidden" />
+                    </label>
+
+                    <input type="text" id="prod-img-url" oninput="previewImageUrl(this.value)" placeholder="أو اكتبي اسم ملف الصورة / رابطها هنا..." class="w-full rounded-lg bg-white border border-cream-200 px-3 py-2 text-xs focus:border-gold-500 outline-none" />
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" id="save-prod-btn" class="w-full py-3 rounded-xl bg-espresso-900 hover:bg-gold-600 text-white font-semibold text-sm transition shadow-md">
+                حفظ وإضافة للمتجر
+              </button>
+            </form>
+          </div>
+
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-cream-200 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h4 class="font-bold text-espresso-900 text-base">📦 المنتجات المعروضة حالياً</h4>
+              <button onclick="resetDefaultProducts()" class="text-xs text-stone-500 hover:text-gold-600 underline">
+                استعادة كل المجموعات الافتراضية
+              </button>
+            </div>
+
+            <div id="admin-products-list" class="divide-y divide-cream-100"></div>
+          </div>
+        </div>
+
+        <div id="admin-tab-whatsapp" class="hidden space-y-5">
+          <div class="bg-white p-4 sm:p-6 rounded-2xl border border-cream-200 shadow-sm space-y-5">
+            <div>
+              <h4 class="font-bold text-espresso-900 text-base mb-1">⚙️ إعدادات التواصل ورسائل الواتساب</h4>
+              <p class="text-xs text-stone-500">حددي رقم الواتساب اللي هيستقبل الطلبات، وصيغة الرسالة التلقائية اللي بتتبعت لما العميلة تضغط "اطلبيها واتساب".</p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-espresso-900 mb-1.5">رقم الواتساب (بكود الدولة بدون +)</label>
+              <input type="tel" id="wa-phone-input" dir="ltr" placeholder="201286760004" class="w-full text-left rounded-xl border border-cream-200 px-4 py-3 text-sm font-mono focus:border-wa-600 outline-none" />
+              <p class="text-[11px] text-stone-400 mt-1">مثال لمصر: يبدأ بـ 20 متبوعاً برقم الموبايل (مثلاً: 201012345678)</p>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <label class="text-xs font-bold text-espresso-900">صيغة رسالة طلب المنتج ("اطلبيها واتساب")</label>
+                <div class="flex items-center gap-1.5 text-[11px]">
+                  <span class="text-stone-400">إدراج تلقائي:</span>
+                  <button type="button" onclick="insertTag('{اسم_المنتج}')" class="px-2 py-0.5 rounded bg-cream-100 hover:bg-gold-500/20 text-gold-600 font-semibold border border-gold-500/30">+ اسم المنتج</button>
+                  <button type="button" onclick="insertTag('{اللون}')" class="px-2 py-0.5 rounded bg-cream-100 hover:bg-gold-500/20 text-gold-600 font-semibold border border-gold-500/30">+ اللون</button>
+                  <button type="button" onclick="insertTag('{الوصف}')" class="px-2 py-0.5 rounded bg-cream-100 hover:bg-gold-500/20 text-gold-600 font-semibold border border-gold-500/30">+ الوصف</button>
+                  <button type="button" onclick="insertTag('{السعر}')" class="px-2 py-0.5 rounded bg-cream-100 hover:bg-gold-500/20 text-gold-600 font-semibold border border-gold-500/30">+ السعر</button>
+                </div>
+              </div>
+              <textarea id="wa-order-template" rows="5" oninput="updateWaPreview()" class="w-full rounded-xl border border-cream-200 p-3.5 text-sm leading-relaxed focus:border-wa-600 outline-none"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-espresso-900 mb-1.5">رسالة زر "واتساب · تواصلي معانا" العام</label>
+              <textarea id="wa-general-template" rows="2" class="w-full rounded-xl border border-cream-200 p-3.5 text-sm focus:border-wa-600 outline-none"></textarea>
+            </div>
+
+            <div class="bg-[#e5ddd5] p-4 rounded-xl border border-stone-300">
+              <p class="text-[11px] font-bold text-stone-600 mb-2">📱 معاينة الرسالة كما ستصلك على واتساب:</p>
+              <div class="bg-[#dcf8c6] text-espresso-900 p-3 rounded-xl rounded-tr-none shadow-sm text-xs sm:text-sm whitespace-pre-line leading-relaxed max-w-md" id="wa-live-preview">
+              </div>
+            </div>
+
+            <button onclick="saveWhatsAppSettings()" class="w-full py-3.5 rounded-xl bg-wa-600 hover:bg-wa-700 text-white font-bold text-sm transition shadow-md">
+              حفظ إعدادات الواتساب
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const COLLECTIONS_ORDER = [
+      'Butterfly',
+      'PRADA classic',
+      'Jones Classic',
+      'Twins Classic',
+      'Gucci Bella',
+      'ROYAL BRADA',
+      'Princess Diamond'
+    ];
+
+    const DEFAULT_PRODUCTS = [
+      // 1. Butterfly
+      {
+        id: 'butterfly-white',
+        name: 'Butterfly',
+        color: 'اللون الأبيض',
+        description: 'شنطة كروس - مزودة بحزام قابل للفصل ويد علوية عملية',
+        price: 200,
+        category: 'Butterfly',
+        image: '1000832895.jpg'
+      },
+      {
+        id: 'butterfly-tan',
+        name: 'Butterfly',
+        color: 'اللون الجملي',
+        description: 'شنطة كروس - مزودة بحزام قابل للفصل ويد علوية عملية',
+        price: 200,
+        category: 'Butterfly',
+        image: '1000832899.jpg'
+      },
+      {
+        id: 'butterfly-blue',
+        name: 'Butterfly',
+        color: 'اللون الأزرق',
+        description: 'شنطة كروس - مزودة بحزام قابل للفصل ويد علوية عملية',
+        price: 200,
+        category: 'Butterfly',
+        image: '1000832887.jpg'
+      },
+      {
+        id: 'butterfly-green',
+        name: 'Butterfly',
+        color: 'اللون الأخضر',
+        description: 'شنطة كروس - مزودة بحزام قابل للفصل ويد علوية عملية',
+        price: 200,
+        category: 'Butterfly',
+        image: '1000832888.jpg'
+      },
+
+      // 2. PRADA classic
+      {
+        id: 'prada-classic-brown',
+        name: 'PRADA classic',
+        color: 'اللون البني',
+        description: 'شنطة كروس - مزودة بحزام قابل للفصل وخامة جلد ناعمة بكورة فرو أنيقة',
+        price: 380,
+        category: 'PRADA classic',
+        image: '1000838233.jpg'
+      },
+      {
+        id: 'prada-classic-white',
+        name: 'PRADA classic',
+        color: 'اللون الأبيض',
+        description: 'شنطة كروس - مزودة بحزام قابل للفصل بتصميم أنيق وجلد ناعم',
+        price: 380,
+        category: 'PRADA classic',
+        image: '1000838201_2.jpg'
+      },
+      {
+        id: 'prada-classic-black',
+        name: 'PRADA classic',
+        color: 'اللون الأسود',
+        description: 'شنطة كروس - مزودة بحزام قابل للفصل ومناسبة لكل مشوار',
+        price: 380,
+        category: 'PRADA classic',
+        image: '1000838188_2.jpg'
+      },
+      {
+        id: 'prada-classic-beige',
+        name: 'PRADA classic',
+        color: 'اللون البيج',
+        description: 'شنطة كروس - مزودة بحزام قابل للفصل بتفاصيل هادئة وعملية',
+        price: 380,
+        category: 'PRADA classic',
+        image: '1000838204_2.jpg'
+      },
+
+      // 3. Jones Classic
+      {
+        id: 'jones-classic-black',
+        name: 'Jones Classic',
+        color: 'اللون الأسود',
+        description: 'شنطة كروس - مزودة بحزام قابل للفصل وتصميم كلاسيكي أنيق',
+        price: 350,
+        category: 'Jones Classic',
+        image: 'jones-black.jpg'
+      },
+      {
+        id: 'jones-classic-brown',
+        name: 'Jones Classic',
+        color: 'اللون البني',
+        description: 'شنطة كروس - مزودة بحزام قابل للفصل وتصميم كلاسيكي أنيق',
+        price: 350,
+        category: 'Jones Classic',
+        image: 'jones-brown.jpg'
+      },
+
+      // 4. Twins Classic
+      {
+        id: 'twins-classic-black',
+        name: 'Twins Classic',
+        color: 'اللون الأسود',
+        description: 'شنطة كروس - مزودة بحزام قابل للفصل بتصميم مزدوج عملي',
+        price: 360,
+        category: 'Twins Classic',
+        image: 'twins-black.jpg'
+      },
+      {
+        id: 'twins-classic-beige',
+        name: 'Twins Classic',
+        color: 'اللون البيج',
+        description: 'شنطة كروس - مزودة بحزام قابل للفصل بتصميم مزدوج عملي',
+        price: 360,
+        category: 'Twins Classic',
+        image: 'twins-beige.jpg'
+      },
+
+      // 5. Gucci Bella
+      {
+        id: 'gucci-bella-brown',
+        name: 'Gucci Bella',
+        color: 'اللون البني',
+        description: 'شنطة كروس - مزودة بحزام قابل للفصل بتفاصيل فخمة وعملية',
+        price: 420,
+        category: 'Gucci Bella',
+        image: 'gucci-bella-brown.jpg'
+      },
+      {
+        id: 'gucci-bella-black',
+        name: 'Gucci Bella',
+        color: 'اللون الأسود',
+        description: 'شنطة كروس - مزودة بحزام قابل للفصل بتفاصيل فخمة وعملية',
+        price: 420,
+        category: 'Gucci Bella',
+        image: 'gucci-bella-black.jpg'
+      },
+
+      // 6. ROYAL BRADA
+      {
+        id: 'royal-brada-black',
+        name: 'ROYAL BRADA',
+        color: 'اللون الأسود',
+        description: 'شنطة كروس - مزودة بحزام قابل للفصل بإطلالة ملكية راقية',
+        price: 450,
+        category: 'ROYAL BRADA',
+        image: 'royal-brada-black.jpg'
+      },
+      {
+        id: 'royal-brada-tan',
+        name: 'ROYAL BRADA',
+        color: 'اللون الجملي',
+        description: 'شنطة كروس - مزودة بحزام قابل للفصل بإطلالة ملكية راقية',
+        price: 450,
+        category: 'ROYAL BRADA',
+        image: 'royal-brada-tan.jpg'
+      },
+
+      // 7. Princess Diamond
+      {
+        id: 'princess-diamond-black',
+        name: 'Princess Diamond',
+        color: 'اللون الأسود',
+        description: 'شنطة كروس - مزودة بحزام قابل للفصل بلمسة ماسية خاطفة',
+        price: 480,
+        category: 'Princess Diamond',
+        image: 'princess-diamond-black.jpg'
+      },
+      {
+        id: 'princess-diamond-silver',
+        name: 'Princess Diamond',
+        color: 'اللون الفضي',
+        description: 'شنطة كروس - مزودة بحزام قابل للفصل بلمسة ماسية خاطفة',
+        price: 480,
+        category: 'Princess Diamond',
+        image: 'princess-diamond-silver.jpg'
+      }
+    ];
+
+    const DEFAULT_WA_SETTINGS = {
+      phone: '201286760004',
+      orderTemplate: 'أهلاً Dawsha ✨ حابة أطلب:\n- المنتج: {اسم_المنتج}\n- {اللون}\n- الوصف: {الوصف}\n- السعر: {السعر} ج.م',
+      generalMessage: 'أهلاً Dawsha، حابة أستفسر عن الشنط المتاحة عندكم 🌸'
+    };
+
+    function normalizeProduct(item) {
+      const legacyDetails = item.details || '';
+      const inferredColor = item.color || (legacyDetails.split('·')[0] || 'اللون المتاح').trim();
+      const inferredDesc = item.description || (legacyDetails.includes('·')
+        ? `شنطة كروس - مزودة بحزام قابل للفصل (${legacyDetails.split('·').slice(1).join('·').trim()})`
+        : 'شنطة كروس - مزودة بحزام قابل للفصل');
+      return {
+        ...item,
+        color: inferredColor,
+        description: inferredDesc
+      };
+    }
+
+    function mergeWithAllCollections(savedList) {
+      if (!Array.isArray(savedList) || savedList.length === 0) {
+        return [...DEFAULT_PRODUCTS];
+      }
+      const normalized = savedList.map(normalizeProduct);
+      const existingCategories = new Set(normalized.map(p => (p.category || '').trim()));
+      const missingDefaults = DEFAULT_PRODUCTS.filter(def => !existingCategories.has(def.category));
+      return [...normalized, ...missingDefaults];
+    }
+
+    const savedProductsRaw = JSON.parse(localStorage.getItem('dawsha_products'));
+    let products = mergeWithAllCollections(savedProductsRaw);
+    let waSettings = JSON.parse(localStorage.getItem('dawsha_wa_settings')) || { ...DEFAULT_WA_SETTINGS };
+    let activeCategory = 'ALL';
+    let searchQuery = '';
+    let uploadedImageBase64 = '';
+    let activeModalProductId = null;
+
+    let zoomScale = 1;
+    let panX = 0;
+    let panY = 0;
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let lastTapTime = 0;
+
+    function persistData() {
+      try {
+        localStorage.setItem('dawsha_products', JSON.stringify(products));
+        localStorage.setItem('dawsha_wa_settings', JSON.stringify(waSettings));
+      } catch (e) {
+        showToast('تم التحديث (تنبيه: مساحة التخزين ممتلئة لبعض الصور الكبيرة)', '⚠️');
+      }
+    }
+
+    function showToast(message, icon = '✓') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('opacity-0', '-translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    function getOrderedCategories() {
+      const rawCats = [...new Set(products.map(p => (p.category || '').trim()).filter(Boolean))];
+      const ordered = [];
+      COLLECTIONS_ORDER.forEach(c => {
+        if (rawCats.includes(c)) ordered.push(c);
+      });
+      rawCats.forEach(c => {
+        if (!ordered.includes(c)) ordered.push(c);
+      });
+      return ordered;
+    }
+
+    function renderFilters() {
+      const container = document.getElementById('category-filters');
+      const categories = getOrderedCategories();
+
+      let html = `
+        <button
+          onclick="setCategory('ALL')"
+          class="py-2.5 px-5 rounded text-xs sm:text-sm font-medium transition border ${
+            activeCategory === 'ALL'
+              ? 'bg-espresso-900 text-white border-espresso-900 shadow-sm'
+              : 'bg-white text-espresso-900 border-cream-200 hover:border-gold-500'
+          }"
+        >
+          كل الشنط
+        </button>
+      `;
+
+      categories.forEach(cat => {
+        const isActive = activeCategory === cat;
+        html += `
+          <button
+            onclick="setCategory('${cat.replace(/'/g, "\\'")}')"
+            class="py-2.5 px-5 rounded text-xs sm:text-sm font-medium transition border ${
+              isActive
+                ? 'bg-espresso-900 text-white border-espresso-900 shadow-sm'
+                : 'bg-white text-espresso-900 border-cream-200 hover:border-gold-500'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderFilters();
+      renderProducts();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      renderProducts();
+    }
+
+    function resetFilters() {
+      activeCategory = 'ALL';
+      searchQuery = '';
+      document.getElementById('search-input').value = '';
+      renderFilters();
+      renderProducts();
+    }
+
+    function buildProductCardHtml(product) {
+      return `
+        <article
+          onclick="openProductDetailModal('${product.id}')"
+          role="button"
+          tabindex="0"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductDetailModal('${product.id}');}"
+          class="product-card cursor-pointer bg-white border border-cream-200/90 rounded-sm overflow-hidden flex flex-col justify-between shadow-[0_2px_12px_rgba(24,21,18,0.03)] hover:shadow-[0_10px_28px_rgba(24,21,18,0.08)] hover:border-gold-500/60 transition duration-300"
+        >
+          <div>
+            <div class="py-3 text-center border-b border-cream-100 bg-white">
+              <span class="font-brand text-base sm:text-lg font-semibold text-gold-500 tracking-[0.25em]">DAWSHA</span>
+            </div>
+
+            <div class="studio-product-stage aspect-square w-full p-4 sm:p-6 flex items-center justify-center bg-white">
+              <img
+                src="${product.image}"
+                alt="${product.name} - ${product.color}"
+                onerror="this.src='https://placehold.co/400x400/ffffff/b38b4d?text=DAWSHA'"
+                class="studio-product-img w-full h-full object-contain"
+              />
+            </div>
+
+            <div class="px-3 sm:px-5 pt-2.5 pb-4 text-center space-y-2">
+              <h3 class="font-bold text-espresso-900 text-sm sm:text-base leading-snug">
+                ${product.name}
+              </h3>
+
+              <div class="bg-cream-50 border border-cream-200/90 rounded-md px-2.5 py-1.5">
+                <p class="text-[11px] sm:text-xs font-semibold text-gold-600">
+                  ${product.color}
+                </p>
+              </div>
+
+              <div class="bg-white border border-cream-200/70 rounded-md px-2.5 py-1.5">
+                <p class="text-stone-500 text-[11px] sm:text-xs leading-relaxed">
+                  ${product.description}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-3 sm:px-5 pb-4 pt-1 flex items-center justify-between gap-2">
+            <span class="font-bold text-gold-600 text-sm sm:text-base whitespace-nowrap">
+              ${product.price} ج.م
+            </span>
+            <button
+              type="button"
+              onclick="event.stopPropagation(); orderProductWhatsApp('${product.id}')"
+              class="bg-espresso-900 hover:bg-gold-600 text-white text-[11px] sm:text-xs font-semibold px-3 sm:px-4 py-2.5 rounded-sm transition active:scale-95 whitespace-nowrap"
+            >
+              اطلبيها واتساب
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const emptyState = document.getElementById('empty-state');
+
+      const filtered = products.filter(item => {
+        const matchesCat = activeCategory === 'ALL' || item.category === activeCategory;
+        const matchesSearch =
+          !searchQuery ||
+          item.name.toLowerCase().includes(searchQuery) ||
+          (item.color || '').toLowerCase().includes(searchQuery) ||
+          (item.description || '').toLowerCase().includes(searchQuery) ||
+          item.category.toLowerCase().includes(searchQuery);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      const grouped = [];
+      const groupMap = new Map();
+
+      filtered.forEach(product => {
+        const groupKey = `${(product.category || product.name).trim()}__${product.name.trim()}`;
+        if (!groupMap.has(groupKey)) {
+          const groupObj = {
+            title: product.name.trim(),
+            category: (product.category || '').trim(),
+            items: []
+          };
+          groupMap.set(groupKey, groupObj);
+          grouped.push(groupObj);
+        }
+        groupMap.get(groupKey).items.push(product);
+      });
+
+      grouped.sort((a, b) => {
+        const idxA = COLLECTIONS_ORDER.indexOf(a.category);
+        const idxB = COLLECTIONS_ORDER.indexOf(b.category);
+        if (idxA === -1 && idxB === -1) return 0;
+        if (idxA === -1) return 1;
+        if (idxB === -1) return -1;
+        return idxA - idxB;
+      });
+
+      grid.innerHTML = grouped.map((group, idx) => {
+        const badgeText = group.category ? `${group.category} · ${group.items.length} ألوان` : `${group.items.length} ألوان`;
+        return `
+          <div class="col-span-full ${idx > 0 ? 'mt-8 pt-6 border-t border-cream-200' : ''}">
+            <div class="bg-white border border-cream-200 rounded-xl px-4 py-3 mb-4 flex items-center justify-between shadow-2xs">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+                <h3 class="font-bold text-espresso-900 text-sm sm:text-base">${group.title}</h3>
+              </div>
+              <span class="text-[11px] sm:text-xs text-gold-600 font-semibold bg-cream-50 border border-cream-200 px-3 py-1 rounded-full">
+                ${badgeText}
+              </span>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
+              ${group.items.map(product => buildProductCardHtml(product)).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // نافذة تفاصيل اللون وتكبير/تصغير الصورة
+    // ==========================================
+    function openProductDetailModal(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      activeModalProductId = product.id;
+
+      document.getElementById('modal-header-color').textContent = product.color || '';
+      document.getElementById('modal-product-category').textContent = product.category || 'DAWSHA';
+      document.getElementById('modal-product-name').textContent = product.name;
+      document.getElementById('modal-product-color').textContent = product.color || '';
+      document.getElementById('modal-product-desc').textContent = product.description || '';
+      document.getElementById('modal-product-price').textContent = `${product.price} ج.م`;
+
+      const imgEl = document.getElementById('modal-product-img');
+      imgEl.src = product.image;
+      imgEl.alt = `${product.name} - ${product.color}`;
+      imgEl.onerror = function () {
+        this.src = 'https://placehold.co/600x600/ffffff/b38b4d?text=DAWSHA';
+      };
+
+      const waBtn = document.getElementById('modal-wa-order-btn');
+      waBtn.onclick = function () {
+        orderProductWhatsApp(product.id);
+      };
+
+      resetZoom();
+      document.getElementById('product-detail-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProductDetailModal() {
+      document.getElementById('product-detail-modal').classList.add('hidden');
+      if (document.getElementById('admin-modal').classList.contains('hidden')) {
+        document.body.style.overflow = '';
+      }
+      activeModalProductId = null;
+      resetZoom();
+    }
+
+    function applyZoomTransform() {
+      const imgEl = document.getElementById('modal-product-img');
+      const badgeEl = document.getElementById('zoom-percent-badge');
+      const stageEl = document.getElementById('zoom-stage');
+
+      if (zoomScale <= 1) {
+        zoomScale = 1;
+        panX = 0;
+        panY = 0;
+      } else {
+        const maxPanX = (zoomScale - 1) * 140;
+        const maxPanY = (zoomScale - 1) * 140;
+        panX = Math.max(-maxPanX, Math.min(maxPanX, panX));
+        panY = Math.max(-maxPanY, Math.min(maxPanY, panY));
+      }
+
+      imgEl.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomScale})`;
+      badgeEl.textContent = `${Math.round(zoomScale * 100)}%`;
+
+      if (zoomScale > 1) {
+        stageEl.classList.remove('cursor-zoom-in');
+        stageEl.classList.add('cursor-grab');
+      } else {
+        stageEl.classList.remove('cursor-grab');
+        stageEl.classList.add('cursor-zoom-in');
+      }
+    }
+
+    function zoomIn() {
+      zoomScale = Math.min(3.5, Number((zoomScale + 0.5).toFixed(2)));
+      applyZoomTransform();
+    }
+
+    function zoomOut() {
+      zoomScale = Math.max(1, Number((zoomScale - 0.5).toFixed(2)));
+      applyZoomTransform();
+    }
+
+    function resetZoom() {
+      zoomScale = 1;
+      panX = 0;
+      panY = 0;
+      isDragging = false;
+      applyZoomTransform();
+    }
+
+    function handleZoomWheel(event) {
+      event.preventDefault();
+      if (event.deltaY < 0) {
+        zoomScale = Math.min(3.5, Number((zoomScale + 0.25).toFixed(2)));
+      } else {
+        zoomScale = Math.max(1, Number((zoomScale - 0.25).toFixed(2)));
+      }
+      applyZoomTransform();
+    }
+
+    function handleZoomPointerDown(event) {
+      const now = Date.now();
+      if (now - lastTapTime < 280) {
+        if (zoomScale > 1) {
+          resetZoom();
+        } else {
+          zoomScale = 2;
+          applyZoomTransform();
+        }
+        lastTapTime = 0;
+        return;
+      }
+      lastTapTime = now;
+
+      if (zoomScale > 1) {
+        isDragging = true;
+        dragStartX = event.clientX - panX;
+        dragStartY = event.clientY - panY;
+        document.getElementById('zoom-stage').classList.add('cursor-grabbing');
+      }
+    }
+
+    function handleZoomPointerMove(event) {
+      if (!isDragging || zoomScale <= 1) return;
+      panX = event.clientX - dragStartX;
+      panY = event.clientY - dragStartY;
+      applyZoomTransform();
+    }
+
+    function handleZoomPointerUp() {
+      isDragging = false;
+      const stageEl = document.getElementById('zoom-stage');
+      if (stageEl) {
+        stageEl.classList.remove('cursor-grabbing');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !document.getElementById('product-detail-modal').classList.contains('hidden')) {
+        closeProductDetailModal();
+      }
+    });
+
+    function orderProductWhatsApp(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const cleanPhone = (waSettings.phone || '').replace(/[^0-9]/g, '');
+      if (!cleanPhone) {
+        showToast('من فضلك أضيفي رقم الواتساب من لوحة التحكم أولاً', '⚠️');
+        openAdminModal('whatsapp');
+        return;
+      }
+
+      const finalMsg = waSettings.orderTemplate
+        .replace(/\{اسم_المنتج\}/g, product.name)
+        .replace(/\{اللون\}/g, product.color || '')
+        .replace(/\{الوصف\}/g, product.description || '')
+        .replace(/\{التفاصيل\}/g, `${product.color || ''} · ${product.description || ''}`)
+        .replace(/\{السعر\}/g, product.price);
+
+      const url = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(finalMsg)}`;
+      window.open(url, '_blank');
+    }
+
+    function openWhatsAppGeneral() {
+      const cleanPhone = (waSettings.phone || '').replace(/[^0-9]/g, '');
+      if (!cleanPhone) {
+        showToast('من فضلك أضيفي رقم الواتساب من لوحة التحكم أولاً', '⚠️');
+        openAdminModal('whatsapp');
+        return;
+      }
+      const url = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(waSettings.generalMessage)}`;
+      window.open(url, '_blank');
+    }
+
+    // ==========================================
+    // لوحة التحكم
+    // ==========================================
+    function openAdminModal(tab = 'products') {
+      document.getElementById('admin-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      switchAdminTab(tab);
+      renderAdminProductsList();
+      loadWhatsAppSettingsToForm();
+    }
+
+    function closeAdminModal() {
+      document.getElementById('admin-modal').classList.add('hidden');
+      if (document.getElementById('product-detail-modal').classList.contains('hidden')) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    function switchAdminTab(tab) {
+      const prodTab = document.getElementById('admin-tab-products');
+      const waTab = document.getElementById('admin-tab-whatsapp');
+      const prodBtn = document.getElementById('tab-btn-products');
+      const waBtn = document.getElementById('tab-btn-whatsapp');
+
+      if (tab === 'products') {
+        prodTab.classList.remove('hidden');
+        waTab.classList.add('hidden');
+        prodBtn.className = 'py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 bg-espresso-900 text-white';
+        waBtn.className = 'py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-600 hover:bg-cream-100';
+      } else {
+        waTab.classList.remove('hidden');
+        prodTab.classList.add('hidden');
+        waBtn.className = 'py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 bg-wa-600 text-white';
+        prodBtn.className = 'py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-600 hover:bg-cream-100';
+        updateWaPreview();
+      }
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const size = 600;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, size, size);
+
+          const scale = Math.min((size * 0.85) / img.width, (size * 0.85) / img.height);
+          const w = img.width * scale;
+          const h = img.height * scale;
+          const x = (size - w) / 2;
+          const y = (size - h) / 2;
+          ctx.drawImage(img, x, y, w, h);
+
+          uploadedImageBase64 = canvas.toDataURL('image/jpeg', 0.88);
+          setPreviewImage(uploadedImageBase64);
+          document.getElementById('prod-img-url').value = '';
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function previewImageUrl(url) {
+      if (url.trim()) {
+        uploadedImageBase64 = '';
+        setPreviewImage(url.trim());
+      } else if (!uploadedImageBase64) {
+        clearPreviewImage();
+      }
+    }
+
+    function setPreviewImage(src) {
+      const preview = document.getElementById('prod-img-preview');
+      const placeholder = document.getElementById('prod-img-placeholder');
+      preview.src = src;
+      preview.classList.remove('hidden');
+      placeholder.classList.add('hidden');
+    }
+
+    function clearPreviewImage() {
+      const preview = document.getElementById('prod-img-preview');
+      const placeholder = document.getElementById('prod-img-placeholder');
+      preview.src = '';
+      preview.classList.add('hidden');
+      placeholder.classList.remove('hidden');
+    }
+
+    function saveProduct(event) {
+      event.preventDefault();
+      const editId = document.getElementById('edit-product-id').value;
+      const name = document.getElementById('prod-name').value.trim();
+      const price = Number(document.getElementById('prod-price').value);
+      const color = document.getElementById('prod-color').value.trim();
+      const description = document.getElementById('prod-desc').value.trim();
+      const category = document.getElementById('prod-category').value.trim() || 'PRADA classic';
+      const urlInput = document.getElementById('prod-img-url').value.trim();
+
+      let finalImage = uploadedImageBase64 || urlInput;
+      if (!finalImage) {
+        finalImage = '1000838233.jpg';
+      }
+
+      if (editId) {
+        const index = products.findIndex(p => p.id === editId);
+        if (index !== -1) {
+          products[index] = {
+            ...products[index],
+            name,
+            price,
+            color,
+            description,
+            category,
+            image: finalImage
+          };
+          showToast('تم تعديل بيانات الشنطة بنجاح ✨');
+        }
+      } else {
+        const newProduct = {
+          id: 'bag-' + Date.now(),
+          name,
+          price,
+          color,
+          description,
+          category,
+          image: finalImage
+        };
+        products.unshift(newProduct);
+        showToast('تمت إضافة الشنطة الجديدة للمتجر 👜');
+      }
+
+      persistData();
+      cancelEditProduct();
+      renderFilters();
+      renderProducts();
+      renderAdminProductsList();
+    }
+
+    function editProduct(id) {
+      const product = products.find(p => p.id === id);
+      if (!product) return;
+
+      document.getElementById('edit-product-id').value = product.id;
+      document.getElementById('prod-name').value = product.name;
+      document.getElementById('prod-price').value = product.price;
+      document.getElementById('prod-color').value = product.color || '';
+      document.getElementById('prod-desc').value = product.description || '';
+      document.getElementById('prod-category').value = product.category;
+
+      uploadedImageBase64 = product.image;
+      setPreviewImage(product.image);
+
+      document.getElementById('form-title').textContent = '✏️ تعديل بيانات المنتج';
+      document.getElementById('save-prod-btn').textContent = 'حفظ التعديلات';
+      document.getElementById('cancel-edit-btn').classList.remove('hidden');
+
+      document.getElementById('product-form').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function cancelEditProduct() {
+      document.getElementById('product-form').reset();
+      document.getElementById('edit-product-id').value = '';
+      document.getElementById('prod-category').value = 'PRADA classic';
+      uploadedImageBase64 = '';
+      clearPreviewImage();
+
+      document.getElementById('form-title').textContent = '➕ إضافة منتج جديد';
+      document.getElementById('save-prod-btn').textContent = 'حفظ وإضافة للمتجر';
+      document.getElementById('cancel-edit-btn').classList.add('hidden');
+    }
+
+    function deleteProduct(id) {
+      products = products.filter(p => p.id !== id);
+      persistData();
+      renderFilters();
+      renderProducts();
+      renderAdminProductsList();
+      showToast('تم حذف المنتج من المتجر', '🗑️');
+    }
+
+    function resetDefaultProducts() {
+      products = [...DEFAULT_PRODUCTS];
+      persistData();
+      renderFilters();
+      renderProducts();
+      renderAdminProductsList();
+      showToast('تمت استعادة كل المجموعات الافتراضية بنجاح');
+    }
+
+    function renderAdminProductsList() {
+      const list = document.getElementById('admin-products-list');
+      document.getElementById('admin-products-count').textContent = products.length;
+
+      if (products.length === 0) {
+        list.innerHTML = `<p class="text-center text-stone-400 text-sm py-6">لا توجد منتجات حالياً. أضيفي أول شنطة من النموذج بالأعلى.</p>`;
+        return;
+      }
+
+      list.innerHTML = products.map(p => `
+        <div class="py-3.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-14 h-14 rounded-xl bg-white border border-cream-200 p-1.5 flex items-center justify-center shrink-0">
+              <img src="${p.image}" alt="${p.name}" class="max-h-full max-w-full object-contain studio-product-img" />
+            </div>
+            <div class="min-w-0">
+              <h5 class="font-bold text-espresso-900 text-xs sm:text-sm truncate">${p.name} <span class="text-[11px] font-normal text-stone-400">(${p.category})</span></h5>
+              <p class="text-[11px] font-semibold text-gold-600 truncate">${p.color}</p>
+              <p class="text-[11px] text-stone-500 truncate">${p.description}</p>
+              <span class="inline-block text-xs font-bold text-gold-600 mt-0.5">${p.price} ج.م</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="editProduct('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-cream-100 hover:bg-gold-500/20 text-espresso-900 text-xs font-medium transition">
+              تعديل
+            </button>
+            <button onclick="deleteProduct('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-medium transition">
+              حذف
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function loadWhatsAppSettingsToForm() {
+      document.getElementById('wa-phone-input').value = waSettings.phone;
+      document.getElementById('wa-order-template').value = waSettings.orderTemplate;
+      document.getElementById('wa-general-template').value = waSettings.generalMessage;
+      updateWaPreview();
+    }
+
+    function insertTag(tag) {
+      const textarea = document.getElementById('wa-order-template');
+      const start = textarea.selectionStart;
+      const end = textarea.selectionEnd;
+      const text = textarea.value;
+      textarea.value = text.substring(0, start) + tag + text.substring(end);
+      textarea.focus();
+      textarea.selectionStart = textarea.selectionEnd = start + tag.length;
+      updateWaPreview();
+    }
+
+    function updateWaPreview() {
+      const template = document.getElementById('wa-order-template').value;
+      const sample = products[0] || DEFAULT_PRODUCTS[0];
+      const previewText = template
+        .replace(/\{اسم_المنتج\}/g, sample.name)
+        .replace(/\{اللون\}/g, sample.color || '')
+        .replace(/\{الوصف\}/g, sample.description || '')
+        .replace(/\{التفاصيل\}/g, `${sample.color || ''} · ${sample.description || ''}`)
+        .replace(/\{السعر\}/g, sample.price);
+
+      document.getElementById('wa-live-preview').textContent = previewText;
+    }
+
+    function saveWhatsAppSettings() {
+      const phone = document.getElementById('wa-phone-input').value.trim();
+      const orderTemplate = document.getElementById('wa-order-template').value;
+      const generalMessage = document.getElementById('wa-general-template').value;
+
+      waSettings = {
+        phone,
+        orderTemplate,
+        generalMessage
+      };
+
+      persistData();
+      showToast('تم حفظ رقم ورسائل الواتساب بنجاح 💬');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderFilters();
+      renderProducts();
+    });
+  </script>
+</body>
+</html>
