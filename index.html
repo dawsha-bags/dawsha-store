@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+here<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -138,12 +138,13 @@
     }
 
     .hero-banner {
+      position: relative;
       display: block;
       margin-bottom: 24px;
       border-radius: var(--radius-lg);
       overflow: hidden;
       border: 1px solid var(--border);
-      background: var(--bg-card);
+      background: #0d0b0a;
       text-decoration: none;
     }
 
@@ -152,6 +153,20 @@
       max-height: 460px;
       object-fit: cover;
       display: block;
+    }
+
+    .hero-shop-btn {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      background: rgba(24, 21, 18, 0.92);
+      color: #f6e3be;
+      border: 1px solid rgba(212, 175, 110, 0.65);
+      border-radius: 999px;
+      padding: 9px 22px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
     }
 
     .store-intro {
@@ -475,8 +490,9 @@
   </header>
 
   <main>
-    <a href="#collectionsSection" class="hero-banner" aria-label="الدخول إلى مجموعات الشنط">
-      <img src="1000845564.png" alt="THE DAWSHA COLLECTION - دوشة" />
+    <a href="#collectionsSection" class="hero-banner" aria-label="Shop - الدخول إلى مجموعات الشنط">
+      <img src="1000845705.png" alt="THE DAWSHA COLLECTION - دوشة" />
+      <span class="hero-shop-btn">Shop</span>
     </a>
 
     <section id="collectionsSection">
