@@ -60,10 +60,15 @@
     .studio-product-img {
       background-color: #ffffff;
       mix-blend-mode: multiply;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .product-card:hover .studio-product-img {
       transform: scale(1.04);
+    }
+    .zoom-stage {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
     }
     ::-webkit-scrollbar {
       width: 6px;
@@ -80,6 +85,7 @@
 </head>
 <body class="bg-cream-50 text-espresso-900 antialiased selection:bg-gold-500 selection:text-white">
 
+  <!-- إشعار تفاعلي (Toast Notification) -->
   <div id="toast" class="fixed top-5 right-1/2 translate-x-1/2 z-[100] pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-4">
     <div class="bg-espresso-950 text-cream-50 border border-gold-500/40 px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm font-medium">
       <span id="toast-icon" class="text-gold-400 text-lg">✓</span>
@@ -87,10 +93,12 @@
     </div>
   </div>
 
+  <!-- 1. الشريط العلوي -->
   <div class="bg-espresso-950 text-cream-100 text-center py-2.5 px-4 text-xs sm:text-sm border-b border-white/10 tracking-wide">
     <span>DAWSHA – لفة أناقتك في كل مشوار</span>
   </div>
 
+  <!-- 2. الهيدر والقائمة الرئيسية -->
   <header class="bg-espresso-950 text-cream-50 sticky top-0 z-40 border-b border-white/10 shadow-md">
     <div class="max-w-6xl mx-auto px-4 pt-4 pb-3">
       <div class="flex items-center justify-between gap-2">
@@ -121,6 +129,7 @@
     </div>
   </header>
 
+  <!-- 3. البانر الرئيسي -->
   <section id="home" class="relative bg-gradient-to-b from-espresso-950 via-[#1b1612] to-[#231d17] text-cream-50 overflow-hidden py-16 sm:py-24 px-5">
     <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-25" viewBox="0 0 800 600" fill="none" preserveAspectRatio="none">
       <path d="M520 -50 C 340 120, 320 420, 460 650" stroke="#b38b4d" stroke-width="1.5" />
@@ -145,6 +154,7 @@
     </div>
   </section>
 
+  <!-- 4. قسم الكتالوج والمنتجات -->
   <section id="catalog" class="py-14 sm:py-20 px-3 sm:px-6 max-w-6xl mx-auto">
     <div class="text-center mb-8">
       <p class="font-brand text-xs sm:text-sm uppercase tracking-[0.28em] text-gold-500 mb-2">
@@ -154,7 +164,7 @@
         اختاري دوشتك
       </h2>
       <p id="catalog-subtitle" class="text-stone-500 text-sm sm:text-base">
-        تشكيلة شنط DAWSHA المتاحة بألوان متعددة
+        دوسي على أي لون لعرض تفاصيله كاملة وتكبير الصورة
       </p>
     </div>
 
@@ -183,6 +193,7 @@
     </div>
   </section>
 
+  <!-- 5. قسم فلسفة البراند -->
   <section id="philosophy" class="bg-cream-100 py-16 sm:py-24 px-5 text-center border-t border-cream-200/70">
     <div class="max-w-2xl mx-auto">
       <p class="font-brand text-xs sm:text-sm uppercase tracking-[0.28em] text-gold-500 mb-3">
@@ -197,6 +208,7 @@
     </div>
   </section>
 
+  <!-- 6. الفوتر -->
   <footer class="bg-espresso-950 text-cream-200 py-14 px-5 text-center">
     <div class="max-w-4xl mx-auto">
       <h3 class="font-brand text-2xl sm:text-3xl font-semibold text-gold-400 mb-2">DAWSHA</h3>
@@ -218,6 +230,7 @@
     </div>
   </footer>
 
+  <!-- 7. زر الواتساب العائم -->
   <button
     onclick="openWhatsAppGeneral()"
     class="fixed bottom-5 left-5 z-40 bg-wa-600 hover:bg-wa-700 text-white px-5 py-3 rounded-full shadow-xl flex items-center gap-2 text-xs sm:text-sm font-medium transition transform hover:scale-105 active:scale-95"
@@ -225,11 +238,134 @@
     <span>واتساب · تواصلي معانا</span>
   </button>
 
+  <!-- ========================================================= -->
+  <!-- نافذة تفاصيل اللون وتكبير/تصغير الصورة (Color Detail Modal) -->
+  <!-- ========================================================= -->
+  <div id="product-detail-modal" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeProductDetailModal()" class="absolute inset-0 bg-espresso-950/80 backdrop-blur-sm transition-opacity"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto h-full sm:h-auto sm:max-h-[92vh] sm:my-[4vh] bg-cream-50 sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-gold-500/30">
+      <!-- رأس النافذة -->
+      <div class="bg-espresso-950 text-cream-50 px-5 py-3.5 flex items-center justify-between border-b border-white/10 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="font-brand text-lg font-semibold text-gold-400 tracking-[0.2em]">DAWSHA</span>
+          <span class="text-white/30">•</span>
+          <span id="modal-header-color" class="text-xs sm:text-sm text-cream-200 truncate">اللون</span>
+        </div>
+        <button onclick="closeProductDetailModal()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-cream-100 transition" aria-label="إغلاق">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- جسم النافذة -->
+      <div class="flex-1 overflow-y-auto grid grid-cols-1 md:grid-cols-2">
+        <!-- منطقة الصورة مع أدوات التكبير والتصغير -->
+        <div class="bg-white border-b md:border-b-0 md:border-l border-cream-200 flex flex-col justify-between p-4 sm:p-6">
+          <div
+            id="zoom-stage"
+            class="zoom-stage relative w-full h-72 sm:h-96 bg-white rounded-xl border border-cream-200/80 overflow-hidden flex items-center justify-center cursor-zoom-in"
+            onwheel="handleZoomWheel(event)"
+            onpointerdown="handleZoomPointerDown(event)"
+            onpointermove="handleZoomPointerMove(event)"
+            onpointerup="handleZoomPointerUp(event)"
+            onpointercancel="handleZoomPointerUp(event)"
+          >
+            <img
+              id="modal-product-img"
+              src=""
+              alt=""
+              draggable="false"
+              class="max-h-full max-w-full object-contain select-none transition-transform duration-150 ease-out"
+            />
+
+            <!-- مؤشر نسبة التكبير -->
+            <span id="zoom-percent-badge" class="absolute top-3 right-3 bg-espresso-950/80 text-gold-400 text-[11px] font-bold px-2.5 py-1 rounded-full pointer-events-none">
+              100%
+            </span>
+          </div>
+
+          <!-- أزرار التحكم بالتكبير والتصغير -->
+          <div class="mt-3.5 flex items-center justify-between gap-2">
+            <p class="text-[11px] text-stone-500">
+              كبّري وصغّري واسحبي الصورة لرؤية التفاصيل
+            </p>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="zoomOut()" class="w-9 h-9 rounded-lg bg-cream-100 hover:bg-gold-500/20 border border-cream-200 text-espresso-900 font-bold text-base flex items-center justify-center transition active:scale-95" title="تصغير">
+                −
+              </button>
+              <button type="button" onclick="resetZoom()" class="px-2.5 h-9 rounded-lg bg-cream-100 hover:bg-gold-500/20 border border-cream-200 text-espresso-900 text-xs font-semibold transition active:scale-95" title="إعادة الحجم الطبيعي">
+                أصلي
+              </button>
+              <button type="button" onclick="zoomIn()" class="w-9 h-9 rounded-lg bg-cream-100 hover:bg-gold-500/20 border border-cream-200 text-espresso-900 font-bold text-base flex items-center justify-center transition active:scale-95" title="تكبير">
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- تفاصيل اللون المختار -->
+        <div class="p-5 sm:p-7 flex flex-col justify-between bg-cream-50">
+          <div class="space-y-4">
+            <div class="inline-block bg-white border border-cream-200 px-3 py-1 rounded-full text-xs font-semibold text-gold-600">
+              <span id="modal-product-category">المجموعة</span>
+            </div>
+
+            <h3 id="modal-product-name" class="text-2xl sm:text-3xl font-bold text-espresso-900 leading-snug">
+              اسم الشنطة
+            </h3>
+
+            <div class="bg-white border border-cream-200 rounded-xl p-3.5">
+              <span class="block text-[11px] text-stone-400 mb-0.5">اللون</span>
+              <p id="modal-product-color" class="text-sm sm:text-base font-bold text-gold-600">
+                اللون
+              </p>
+            </div>
+
+            <div class="bg-white border border-cream-200 rounded-xl p-3.5">
+              <span class="block text-[11px] text-stone-400 mb-1">الوصف</span>
+              <p id="modal-product-desc" class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                وصف الشنطة
+              </p>
+            </div>
+
+            <div class="bg-white border border-cream-200 rounded-xl p-3.5 flex items-center justify-between">
+              <span class="text-xs text-stone-500 font-medium">السعر</span>
+              <span id="modal-product-price" class="text-xl sm:text-2xl font-bold text-gold-600">
+                0 ج.م
+              </span>
+            </div>
+          </div>
+
+          <div class="pt-6 mt-6 border-t border-cream-200 space-y-2.5">
+            <button
+              id="modal-wa-order-btn"
+              type="button"
+              class="w-full py-3.5 px-5 rounded-xl bg-wa-600 hover:bg-wa-700 text-white font-bold text-sm sm:text-base shadow-lg transition active:scale-95 flex items-center justify-center gap-2"
+            >
+              <span>اطلبي هذا اللون واتساب</span>
+            </button>
+            <button
+              type="button"
+              onclick="closeProductDetailModal()"
+              class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-cream-100 border border-cream-200 text-stone-600 text-xs sm:text-sm font-medium transition"
+            >
+              الرجوع لتصفح باقي الألوان
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- لوحة التحكم لإدارة المنتجات ورسائل الواتساب -->
+  <!-- ========================================================= -->
   <div id="admin-modal" class="fixed inset-0 z-50 hidden">
     <div onclick="closeAdminModal()" class="absolute inset-0 bg-espresso-950/75 backdrop-blur-sm transition-opacity"></div>
 
     <div class="relative z-10 max-w-3xl mx-auto h-full sm:h-[90vh] sm:my-[5vh] bg-cream-50 sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-gold-500/30">
-      
       <div class="bg-espresso-950 text-cream-50 px-5 py-4 flex items-center justify-between border-b border-white/10">
         <div class="flex items-center gap-2.5">
           <span class="w-2.5 h-2.5 rounded-full bg-gold-400 animate-pulse"></span>
@@ -245,7 +381,7 @@
       <div class="grid grid-cols-2 bg-white border-b border-cream-200 p-1.5 gap-1.5">
         <button id="tab-btn-products" onclick="switchAdminTab('products')" class="py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 bg-espresso-900 text-white">
           <span>👜 إدارة المنتجات</span>
-          <span id="admin-products-count" class="text-xs bg-gold-500 text-espresso-950 px-2 py-0.5 rounded-full font-bold">23</span>
+          <span id="admin-products-count" class="text-xs bg-gold-500 text-espresso-950 px-2 py-0.5 rounded-full font-bold">8</span>
         </button>
         <button id="tab-btn-whatsapp" onclick="switchAdminTab('whatsapp')" class="py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-600 hover:bg-cream-100">
           <span>💬 رسائل الواتساب</span>
@@ -253,9 +389,7 @@
       </div>
 
       <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
-
         <div id="admin-tab-products" class="space-y-6">
-          
           <div class="bg-white p-4 sm:p-5 rounded-2xl border border-cream-200 shadow-sm">
             <div class="flex items-center justify-between mb-4">
               <h4 id="form-title" class="font-bold text-espresso-900 text-base">➕ إضافة منتج جديد</h4>
@@ -270,26 +404,26 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
                   <label class="block text-xs font-semibold text-stone-600 mb-1">اسم الشنطة *</label>
-                  <input type="text" id="prod-name" required placeholder="مثال: Princess Diamond" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
+                  <input type="text" id="prod-name" required placeholder="مثال: PRADA" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-stone-600 mb-1">السعر (ج.م) *</label>
-                  <input type="number" id="prod-price" required min="1" placeholder="مثال: 580" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
+                  <input type="number" id="prod-price" required min="1" placeholder="مثال: 380" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
                 </div>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                 <div>
                   <label class="block text-xs font-semibold text-stone-600 mb-1">اللون *</label>
-                  <input type="text" id="prod-color" required placeholder="مثال: اللون الأسود" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
+                  <input type="text" id="prod-color" required placeholder="مثال: اللون الجملي" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-stone-600 mb-1">الوصف البسيط *</label>
-                  <input type="text" id="prod-desc" required placeholder="مثال: تصميم يليق بالأميرات..." class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
+                  <input type="text" id="prod-desc" required placeholder="مثال: شنطة كروس - مزودة بحزام قابل للفصل" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-stone-600 mb-1">القسم / الفلتر</label>
-                  <input type="text" id="prod-category" value="Princess Diamond" placeholder="مثال: Princess Diamond" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
+                  <input type="text" id="prod-category" value="PRADA" placeholder="مثال: PRADA" class="w-full rounded-xl border border-cream-200 px-3.5 py-2.5 text-sm focus:border-gold-500 outline-none" />
                 </div>
               </div>
 
@@ -332,7 +466,6 @@
 
             <div id="admin-products-list" class="divide-y divide-cream-100"></div>
           </div>
-
         </div>
 
         <div id="admin-tab-whatsapp" class="hidden space-y-5">
@@ -369,7 +502,8 @@
 
             <div class="bg-[#e5ddd5] p-4 rounded-xl border border-stone-300">
               <p class="text-[11px] font-bold text-stone-600 mb-2">📱 معاينة الرسالة كما ستصلك على واتساب:</p>
-              <div class="bg-[#dcf8c6] text-espresso-900 p-3 rounded-xl rounded-tr-none shadow-sm text-xs sm:text-sm whitespace-pre-line leading-relaxed max-w-md" id="wa-live-preview"></div>
+              <div class="bg-[#dcf8c6] text-espresso-900 p-3 rounded-xl rounded-tr-none shadow-sm text-xs sm:text-sm whitespace-pre-line leading-relaxed max-w-md" id="wa-live-preview">
+              </div>
             </div>
 
             <button onclick="saveWhatsAppSettings()" class="w-full py-3.5 rounded-xl bg-wa-600 hover:bg-wa-700 text-white font-bold text-sm transition shadow-md">
@@ -377,7 +511,6 @@
             </button>
           </div>
         </div>
-
       </div>
     </div>
   </div>
@@ -385,166 +518,22 @@
   <script>
     const DEFAULT_PRODUCTS = [
       {
-        id: 'princess-diamond-brown',
-        name: 'Princess Diamond',
-        color: 'اللون البني',
-        description: 'تصميم يليق بالأميرات، تتميز بتفاصيل مبطنة ناعمة مع لمسات ذهبية براقة ولمسة كريستالية تخطف الأنظار',
-        price: 580,
-        category: 'Princess Diamond',
-        image: '1000840462.png'
-      },
-      {
-        id: 'princess-diamond-white',
-        name: 'Princess Diamond',
-        color: 'اللون الأبيض',
-        description: 'تصميم يليق بالأميرات، تتميز بتفاصيل مبطنة ناعمة مع لمسات ذهبية براقة ولمسة كريستالية تخطف الأنظار',
-        price: 580,
-        category: 'Princess Diamond',
-        image: '1000840461.png'
-      },
-      {
-        id: 'royal-prada-black',
-        name: 'ROYAL BRADA',
-        color: 'اللون الأسود',
-        description: 'الشياكة ليها عنوان معانا، تتميز بتصميم منسوج مميز ولمسات ذهبية فخمة مع ميدالية فرو بتديها شكل مختلف وخاص، مزودة بحزام طويل قابل للفك عشان تلبسيها بالطريقة اللي تحبيها وتناسب خروجاتك وكل يوم تحبي تكوني فيه شيك ومميزة',
-        price: 420,
-        category: 'ROYAL BRADA',
-        image: '1000840449.png'
-      },
-      {
-        id: 'royal-prada-tan',
-        name: 'ROYAL BRADA',
-        color: 'اللون الجملي',
-        description: 'الشياكة ليها عنوان معانا، تتميز بتصميم منسوج مميز ولمسات ذهبية فخمة مع ميدالية فرو بتديها شكل مختلف وخاص، مزودة بحزام طويل قابل للفك عشان تلبسيها بالطريقة اللي تحبيها وتناسب خروجاتك وكل يوم تحبي تكوني فيه شيك ومميزة',
-        price: 420,
-        category: 'ROYAL BRADA',
-        image: '1000838411.jpg'
-      },
-      {
-        id: 'royal-prada-burgundy',
-        name: 'ROYAL BRADA',
-        color: 'اللون البرجندي',
-        description: 'الشياكة ليها عنوان معانا، تتميز بتصميم منسوج مميز ولمسات ذهبية فخمة مع ميدالية فرو بتديها شكل مختلف وخاص، مزودة بحزام طويل قابل للفك عشان تلبسيها بالطريقة اللي تحبيها وتناسب خروجاتك وكل يوم تحبي تكوني فيه شيك ومميزة',
-        price: 420,
-        category: 'ROYAL BRADA',
-        image: '1000838398.jpg'
-      },
-      {
-        id: 'gucci-bella-white',
-        name: 'GUCCi Bella',
-        color: 'اللون الأبيض',
-        description: 'شنطة كيوت وشيك تخطف القلب من أول نظرة، مزودة بميدالية فرو بتديها لمسة من الدلع والتميز، مزودة بحزام قابل للفصل، خفيفة وأنيقة وتليق بخروجاتك اليومية وتكمل اللوك بكل رقة',
-        price: 250,
-        category: 'GUCCi Bella',
-        image: '1000838345.jpg'
-      },
-      {
-        id: 'gucci-bella-black',
-        name: 'GUCCi Bella',
-        color: 'اللون الأسود',
-        description: 'شنطة كيوت وشيك تخطف القلب من أول نظرة، مزودة بميدالية فرو بتديها لمسة من الدلع والتميز، مزودة بحزام قابل للفصل، خفيفة وأنيقة وتليق بخروجاتك اليومية وتكمل اللوك بكل رقة',
-        price: 250,
-        category: 'GUCCi Bella',
-        image: '1000838342.jpg'
-      },
-      {
-        id: 'gucci-bella-tan',
-        name: 'GUCCi Bella',
-        color: 'اللون الجملي',
-        description: 'شنطة كيوت وشيك تخطف القلب من أول نظرة، مزودة بميدالية فرو بتديها لمسة من الدلع والتميز، مزودة بحزام قابل للفصل، خفيفة وأنيقة وتليق بخروجاتك اليومية وتكمل اللوك بكل رقة',
-        price: 250,
-        category: 'GUCCi Bella',
-        image: '1000838348.jpg'
-      },
-      {
-        id: 'twins-white',
-        name: 'Twins Classic',
-        color: 'اللون الأبيض',
-        description: 'تصميم عصري وراقي مع شنطة إضافية لإطلالة أنيقة وعملية مع حزام قابل للتعديل',
-        price: 250,
-        category: 'Twins Classic',
-        image: '1000838291.png'
-      },
-      {
-        id: 'twins-black',
-        name: 'Twins Classic',
-        color: 'اللون الأسود',
-        description: 'تصميم عصري وراقي مع شنطة إضافية لإطلالة أنيقة وعملية مع حزام قابل للتعديل',
-        price: 250,
-        category: 'Twins Classic',
-        image: '1000838290.png'
-      },
-      {
-        id: 'twins-brown',
-        name: 'Twins Classic',
-        color: 'اللون البني',
-        description: 'تصميم عصري وراقي مع شنطة إضافية لإطلالة أنيقة وعملية مع حزام قابل للتعديل',
-        price: 250,
-        category: 'Twins Classic',
-        image: '1000838296.png'
-      },
-      {
-        id: 'twins-burgundy',
-        name: 'Twins Classic',
-        color: 'اللون البرجندي',
-        description: 'تصميم عصري وراقي مع شنطة إضافية لإطلالة أنيقة وعملية مع حزام قابل للتعديل',
-        price: 250,
-        category: 'Twins Classic',
-        image: '1000838298.png'
-      },
-      {
-        id: 'jones-black',
-        name: 'Jones Classic',
-        color: 'اللون الاسود',
-        description: 'شنطة JONES الأنيقة 🤎 تصميم راقٍ بملمس جلد مميز ، مع تفاصيل ذهبية فاخرة وحزام كتف إضافي قابل للفصل ، تجمع بين الشياكة والعملية لإطلالة مميزة كل يوم',
-        price: 350,
-        category: 'Jones Classic',
-        image: '1000838284.png'
-      },
-      {
-        id: 'jones-tan',
-        name: 'Jones Classic',
-        color: 'اللون الجملى',
-        description: 'شنطة JONES الأنيقة 🤎 تصميم راقٍ بملمس جلد مميز ، مع تفاصيل ذهبية فاخرة وحزام كتف إضافي قابل للفصل ، تجمع بين الشياكة والعملية لإطلالة مميزة كل يوم',
-        price: 350,
-        category: 'Jones Classic',
-        image: '1000838283.png'
-      },
-      {
-        id: 'jones-offwhite-creamy',
-        name: 'Jones Classic',
-        color: 'اللون أوف وايت كريمي',
-        description: 'شنطة JONES الأنيقة 🤎 تصميم راقٍ بملمس جلد مميز ، مع تفاصيل ذهبية فاخرة وحزام كتف إضافي قابل للفصل ، تجمع بين الشياكة والعملية لإطلالة مميزة كل يوم',
-        price: 350,
-        category: 'Jones Classic',
-        image: '1000838281.png'
-      },
-      {
-        id: 'prada-beige',
-        name: 'PRADA',
-        color: 'اللون البيج',
-        description: 'شنطة كروس - مزودة بحزام قابل للفصل وخامة جلد ناعمة بلمسة أنيقة',
-        price: 380,
-        category: 'PRADA',
-        image: '1000838287.png'
-      },
-      {
-        id: 'prada-white',
-        name: 'PRADA',
-        color: 'اللون الأبيض',
-        description: 'شنطة كروس - مزودة بحزام قابل للفصل بتصميم راقٍ وخامة عملية',
-        price: 380,
-        category: 'PRADA',
-        image: '1000838288.png'
-      },
-      {
         id: 'prada-brown',
         name: 'PRADA',
         color: 'اللون البني',
         description: 'شنطة كروس - مزودة بحزام قابل للفصل وخامة جلد ناعمة بكورة فرو أنيقة',
         price: 380,
         category: 'PRADA',
-        image: '1000838285.png'
+        image: '1000838233.jpg'
+      },
+      {
+        id: 'prada-white',
+        name: 'PRADA',
+        color: 'اللون الأبيض',
+        description: 'شنطة كروس - مزودة بحزام قابل للفصل بتصميم أنيق وجلد ناعم',
+        price: 380,
+        category: 'PRADA',
+        image: '1000838201_2.jpg'
       },
       {
         id: 'prada-black',
@@ -553,7 +542,16 @@
         description: 'شنطة كروس - مزودة بحزام قابل للفصل ومناسبة لكل مشوار',
         price: 380,
         category: 'PRADA',
-        image: '1000838286.png'
+        image: '1000838188_2.jpg'
+      },
+      {
+        id: 'prada-beige',
+        name: 'PRADA',
+        color: 'اللون البيج',
+        description: 'شنطة كروس - مزودة بحزام قابل للفصل بتفاصيل هادئة وعملية',
+        price: 380,
+        category: 'PRADA',
+        image: '1000838204_2.jpg'
       },
       {
         id: 'bag-white',
@@ -620,6 +618,16 @@
     let activeCategory = 'ALL';
     let searchQuery = '';
     let uploadedImageBase64 = '';
+    let activeModalProductId = null;
+
+    // حالة التكبير والسحب داخل نافذة تفاصيل اللون
+    let zoomScale = 1;
+    let panX = 0;
+    let panY = 0;
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let lastTapTime = 0;
 
     function persistData() {
       try {
@@ -663,7 +671,7 @@
         const isActive = activeCategory === cat;
         html += `
           <button
-            onclick="setCategory('${cat.replace(/'/g, "\'")}')"
+            onclick="setCategory('${cat.replace(/'/g, "\\'")}')"
             class="py-2.5 px-6 rounded text-xs sm:text-sm font-medium transition border ${
               isActive
                 ? 'bg-espresso-900 text-white border-espresso-900 shadow-sm'
@@ -699,7 +707,13 @@
 
     function buildProductCardHtml(product) {
       return `
-        <article class="product-card bg-white border border-cream-200/90 rounded-sm overflow-hidden flex flex-col justify-between shadow-[0_2px_12px_rgba(24,21,18,0.03)] hover:shadow-[0_10px_28px_rgba(24,21,18,0.08)] transition duration-300">
+        <article
+          onclick="openProductDetailModal('${product.id}')"
+          role="button"
+          tabindex="0"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductDetailModal('${product.id}');}"
+          class="product-card cursor-pointer bg-white border border-cream-200/90 rounded-sm overflow-hidden flex flex-col justify-between shadow-[0_2px_12px_rgba(24,21,18,0.03)] hover:shadow-[0_10px_28px_rgba(24,21,18,0.08)] hover:border-gold-500/60 transition duration-300"
+        >
           <div>
             <div class="py-3 text-center border-b border-cream-100 bg-white">
               <span class="font-brand text-base sm:text-lg font-semibold text-gold-500 tracking-[0.25em]">DAWSHA</span>
@@ -708,7 +722,7 @@
             <div class="studio-product-stage aspect-square w-full p-4 sm:p-6 flex items-center justify-center bg-white">
               <img
                 src="${product.image}"
-                alt="${product.name}"
+                alt="${product.name} - ${product.color}"
                 onerror="this.src='https://placehold.co/400x400/ffffff/b38b4d?text=DAWSHA'"
                 class="studio-product-img w-full h-full object-contain"
               />
@@ -738,7 +752,8 @@
               ${product.price} ج.م
             </span>
             <button
-              onclick="orderProductWhatsApp('${product.id}')"
+              type="button"
+              onclick="event.stopPropagation(); orderProductWhatsApp('${product.id}')"
               class="bg-espresso-900 hover:bg-gold-600 text-white text-[11px] sm:text-xs font-semibold px-3 sm:px-4 py-2.5 rounded-sm transition active:scale-95 whitespace-nowrap"
             >
               اطلبيها واتساب
@@ -809,6 +824,147 @@
       }).join('');
     }
 
+    // ==========================================
+    // نافذة تفاصيل اللون وتكبير/تصغير الصورة
+    // ==========================================
+    function openProductDetailModal(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      activeModalProductId = product.id;
+
+      document.getElementById('modal-header-color').textContent = product.color || '';
+      document.getElementById('modal-product-category').textContent = product.category || 'DAWSHA';
+      document.getElementById('modal-product-name').textContent = product.name;
+      document.getElementById('modal-product-color').textContent = product.color || '';
+      document.getElementById('modal-product-desc').textContent = product.description || '';
+      document.getElementById('modal-product-price').textContent = `${product.price} ج.م`;
+
+      const imgEl = document.getElementById('modal-product-img');
+      imgEl.src = product.image;
+      imgEl.alt = `${product.name} - ${product.color}`;
+      imgEl.onerror = function () {
+        this.src = 'https://placehold.co/600x600/ffffff/b38b4d?text=DAWSHA';
+      };
+
+      const waBtn = document.getElementById('modal-wa-order-btn');
+      waBtn.onclick = function () {
+        orderProductWhatsApp(product.id);
+      };
+
+      resetZoom();
+      document.getElementById('product-detail-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProductDetailModal() {
+      document.getElementById('product-detail-modal').classList.add('hidden');
+      if (document.getElementById('admin-modal').classList.contains('hidden')) {
+        document.body.style.overflow = '';
+      }
+      activeModalProductId = null;
+      resetZoom();
+    }
+
+    function applyZoomTransform() {
+      const imgEl = document.getElementById('modal-product-img');
+      const badgeEl = document.getElementById('zoom-percent-badge');
+      const stageEl = document.getElementById('zoom-stage');
+
+      if (zoomScale <= 1) {
+        zoomScale = 1;
+        panX = 0;
+        panY = 0;
+      } else {
+        const maxPanX = (zoomScale - 1) * 140;
+        const maxPanY = (zoomScale - 1) * 140;
+        panX = Math.max(-maxPanX, Math.min(maxPanX, panX));
+        panY = Math.max(-maxPanY, Math.min(maxPanY, panY));
+      }
+
+      imgEl.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomScale})`;
+      badgeEl.textContent = `${Math.round(zoomScale * 100)}%`;
+
+      if (zoomScale > 1) {
+        stageEl.classList.remove('cursor-zoom-in');
+        stageEl.classList.add('cursor-grab');
+      } else {
+        stageEl.classList.remove('cursor-grab');
+        stageEl.classList.add('cursor-zoom-in');
+      }
+    }
+
+    function zoomIn() {
+      zoomScale = Math.min(3.5, Number((zoomScale + 0.5).toFixed(2)));
+      applyZoomTransform();
+    }
+
+    function zoomOut() {
+      zoomScale = Math.max(1, Number((zoomScale - 0.5).toFixed(2)));
+      applyZoomTransform();
+    }
+
+    function resetZoom() {
+      zoomScale = 1;
+      panX = 0;
+      panY = 0;
+      isDragging = false;
+      applyZoomTransform();
+    }
+
+    function handleZoomWheel(event) {
+      event.preventDefault();
+      if (event.deltaY < 0) {
+        zoomScale = Math.min(3.5, Number((zoomScale + 0.25).toFixed(2)));
+      } else {
+        zoomScale = Math.max(1, Number((zoomScale - 0.25).toFixed(2)));
+      }
+      applyZoomTransform();
+    }
+
+    function handleZoomPointerDown(event) {
+      const now = Date.now();
+      if (now - lastTapTime < 280) {
+        if (zoomScale > 1) {
+          resetZoom();
+        } else {
+          zoomScale = 2;
+          applyZoomTransform();
+        }
+        lastTapTime = 0;
+        return;
+      }
+      lastTapTime = now;
+
+      if (zoomScale > 1) {
+        isDragging = true;
+        dragStartX = event.clientX - panX;
+        dragStartY = event.clientY - panY;
+        document.getElementById('zoom-stage').classList.add('cursor-grabbing');
+      }
+    }
+
+    function handleZoomPointerMove(event) {
+      if (!isDragging || zoomScale <= 1) return;
+      panX = event.clientX - dragStartX;
+      panY = event.clientY - dragStartY;
+      applyZoomTransform();
+    }
+
+    function handleZoomPointerUp() {
+      isDragging = false;
+      const stageEl = document.getElementById('zoom-stage');
+      if (stageEl) {
+        stageEl.classList.remove('cursor-grabbing');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !document.getElementById('product-detail-modal').classList.contains('hidden')) {
+        closeProductDetailModal();
+      }
+    });
+
     function orderProductWhatsApp(productId) {
       const product = products.find(p => p.id === productId);
       if (!product) return;
@@ -842,6 +998,9 @@
       window.open(url, '_blank');
     }
 
+    // ==========================================
+    // لوحة التحكم
+    // ==========================================
     function openAdminModal(tab = 'products') {
       document.getElementById('admin-modal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
@@ -852,7 +1011,9 @@
 
     function closeAdminModal() {
       document.getElementById('admin-modal').classList.add('hidden');
-      document.body.style.overflow = '';
+      if (document.getElementById('product-detail-modal').classList.contains('hidden')) {
+        document.body.style.overflow = '';
+      }
     }
 
     function switchAdminTab(tab) {
@@ -940,13 +1101,12 @@
       const price = Number(document.getElementById('prod-price').value);
       const color = document.getElementById('prod-color').value.trim();
       const description = document.getElementById('prod-desc').value.trim();
-      const category = document.getElementById('prod-category').value.trim() || 'Princess Diamond';
+      const category = document.getElementById('prod-category').value.trim() || 'PRADA';
       const urlInput = document.getElementById('prod-img-url').value.trim();
 
       let finalImage = uploadedImageBase64 || urlInput;
-
       if (!finalImage) {
-        finalImage = '1000840462.png';
+        finalImage = '1000838233.jpg';
       }
 
       if (editId) {
@@ -1008,7 +1168,7 @@
     function cancelEditProduct() {
       document.getElementById('product-form').reset();
       document.getElementById('edit-product-id').value = '';
-      document.getElementById('prod-category').value = 'Princess Diamond';
+      document.getElementById('prod-category').value = 'PRADA';
       uploadedImageBase64 = '';
       clearPreviewImage();
 
@@ -1122,4 +1282,4 @@
     });
   </script>
 </body>
-  </html>
+</html>
