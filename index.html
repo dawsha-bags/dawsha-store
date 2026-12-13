@@ -472,6 +472,18 @@
       border-radius: var(--radius-md);
       flex-wrap: wrap;
     }
+
+    .admin-only {
+      display: none !important;
+    }
+
+    body.is-admin .admin-only {
+      display: inline-flex !important;
+    }
+
+    body.is-admin .admin-modal-only.open {
+      display: flex !important;
+    }
   </style>
 </head>
 <body>
@@ -484,7 +496,7 @@
 
       <div class="toolbar">
         <input type="search" id="searchInput" class="search-input" placeholder="ابحثي عن مجموعة أو لون..." />
-        <button type="button" class="btn" id="openAdminBtn">إدارة المتجر</button>
+        <button type="button" class="btn admin-only" id="openAdminBtn">إدارة المتجر</button>
       </div>
     </div>
   </header>
@@ -539,7 +551,7 @@
     </div>
   </div>
 
-  <div class="modal-backdrop" id="adminModal" aria-hidden="true">
+  <div class="modal-backdrop admin-modal-only" id="adminModal" aria-hidden="true">
     <div class="modal-box">
       <div class="modal-header">
         <h2>إدارة وتخصيص المتجر</h2>
@@ -590,7 +602,24 @@
   <script>
     const STORAGE_KEY_COLLECTIONS = 'dawsha_store_collections_v19';
     const STORAGE_KEY_WHATSAPP = 'dawsha_store_whatsapp_v1';
+    const STORAGE_KEY_ADMIN = 'dawsha_store_admin_access_v1';
+    const ADMIN_SECRET_KEY = 'dawsha2026';
     const DEFAULT_WHATSAPP = '201286760004';
+
+    function syncAdminAccess() {
+      const params = new URLSearchParams(window.location.search);
+      const adminParam = params.get('admin');
+
+      if (adminParam === ADMIN_SECRET_KEY) {
+        localStorage.setItem(STORAGE_KEY_ADMIN, '1');
+      } else if (adminParam === 'off' || adminParam === '0') {
+        localStorage.removeItem(STORAGE_KEY_ADMIN);
+      }
+
+      const isAdmin = localStorage.getItem(STORAGE_KEY_ADMIN) === '1';
+      document.body.classList.toggle('is-admin', isAdmin);
+      return isAdmin;
+    }
 
     const DEFAULT_COLLECTIONS = [
       {
@@ -821,6 +850,7 @@
       return cleaned;
     }
 
+    syncAdminAccess();
     let collections = loadCollections();
     const activeColorIndexMap = {};
 
@@ -1192,6 +1222,7 @@
     }
 
     document.getElementById('openAdminBtn').addEventListener('click', () => {
+      if (!syncAdminAccess()) return;
       resetAdminForm();
       renderAdminList();
       adminModal.classList.add('open');
@@ -1209,6 +1240,7 @@
     });
 
     document.getElementById('saveWhatsappBtn').addEventListener('click', () => {
+      if (!syncAdminAccess()) return;
       const savedNum = saveWhatsapp(whatsappNumberInput.value);
       whatsappNumberInput.value = savedNum;
       renderCatalog();
@@ -1218,6 +1250,7 @@
     cancelEditBtn.addEventListener('click', resetAdminForm);
 
     document.getElementById('resetDefaultDataBtn').addEventListener('click', () => {
+      if (!syncAdminAccess()) return;
       collections = JSON.parse(JSON.stringify(DEFAULT_COLLECTIONS));
       saveCollections(collections);
       resetAdminForm();
@@ -1227,6 +1260,7 @@
 
     collectionForm.addEventListener('submit', (e) => {
       e.preventDefault();
+      if (!syncAdminAccess()) return;
       const name = colNameInput.value.trim();
       const price = Number(colPriceInput.value) || 0;
       const description = colDescInput.value.trim();
