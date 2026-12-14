@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>𝓓𝓪𝔀𝓼𝓱𝓪 | دوشة — متجر الشنط الحريمي</title>
+  <title>𝓓𝓪𝔀𝓼𝓱𝓪 | دوشه — متجر الشنط الحريمي</title>
   <style>
     :root {
       --bg-page: #faf8f6;
@@ -399,6 +399,42 @@
       transform-origin: center center;
       user-select: none;
       -webkit-user-drag: none;
+      transition: transform 0.15s ease-out;
+    }
+
+    .swipe-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--ink-main);
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .swipe-nav-btn.prev-color {
+      right: 10px;
+    }
+
+    .swipe-nav-btn.next-color {
+      left: 10px;
+    }
+
+    .swipe-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 6px;
     }
 
     .detail-info {
@@ -491,7 +527,7 @@
     <div class="header-inner">
       <a href="#" class="brand-logo" id="resetViewLink">
         <span class="brand-en">𝓓𝓪𝔀𝓼𝓱𝓪</span>
-        <span class="brand-ar">دوشة</span>
+        <span class="brand-ar">دوشه</span>
       </a>
 
       <div class="toolbar">
@@ -503,13 +539,13 @@
 
   <main>
     <a href="#collectionsSection" class="hero-banner" aria-label="Shop - الدخول إلى مجموعات الشنط">
-      <img src="1000845705.png" alt="THE DAWSHA COLLECTION - دوشة" />
+      <img src="1000845705.png" alt="THE DAWSHA COLLECTION - دوشه" />
       <span class="hero-shop-btn">Shop</span>
     </a>
 
     <section id="collectionsSection">
       <div class="store-intro">
-        <h1>مجموعات 𝓓𝓪𝔀𝓼𝓱𝓪 | دوشة</h1>
+        <h1>مجموعات 𝓓𝓪𝔀𝓼𝓱𝓪 | دوشه</h1>
         <p>اختاري اللون اللي يعجبك واطلبي مباشرة على واتساب.</p>
       </div>
 
@@ -526,8 +562,11 @@
       <div class="detail-grid">
         <div>
           <div class="zoom-viewport" id="zoomViewport">
+            <button type="button" class="swipe-nav-btn prev-color" id="prevColorBtn" aria-label="اللون السابق">&#10095;</button>
             <img id="detailImage" src="" alt="" />
+            <button type="button" class="swipe-nav-btn next-color" id="nextColorBtn" aria-label="اللون التالي">&#10094;</button>
           </div>
+          <div class="swipe-hint">اسحبي الصورة يمين أو شمال للتنقل بين الألوان</div>
         </div>
 
         <div class="detail-info">
@@ -600,7 +639,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY_COLLECTIONS = 'dawsha_store_collections_v20';
+    const STORAGE_KEY_COLLECTIONS = 'dawsha_store_collections_v21';
     const STORAGE_KEY_WHATSAPP = 'dawsha_store_whatsapp_v1';
     const STORAGE_KEY_ADMIN = 'dawsha_store_admin_access_v1';
     const ADMIN_SECRET_KEY = 'dawsha2026';
@@ -875,7 +914,7 @@
     function buildWhatsappUrl(collectionName, colorName, price) {
       const phone = loadWhatsapp();
       const text = encodeURIComponent(
-        `مرحبًا دوشة (Dawsha)، أرغب في طلب:\nالمجموعة: ${collectionName}\nاللون: ${colorName}\nالسعر: ${price} ج.م`
+        `مرحبًا دوشه (Dawsha)، أرغب في طلب:\nالمجموعة: ${collectionName}\nاللون: ${colorName}\nالسعر: ${price} ج.م`
       );
       return `https://wa.me/${phone}?text=${text}`;
     }
@@ -913,7 +952,7 @@
 
         const badge = document.createElement('span');
         badge.className = 'brand-badge';
-        badge.textContent = '𝓓𝓪𝔀𝓼𝓱𝓪 | دوشة';
+        badge.textContent = '𝓓𝓪𝔀𝓼𝓱𝓪 | دوشه';
 
         const img = document.createElement('img');
         img.src = activeColor.image;
@@ -1016,6 +1055,11 @@
     const detailColorChips = document.getElementById('detailColorChips');
     const detailWhatsappBtn = document.getElementById('detailWhatsappBtn');
     const zoomViewport = document.getElementById('zoomViewport');
+    const prevColorBtn = document.getElementById('prevColorBtn');
+    const nextColorBtn = document.getElementById('nextColorBtn');
+
+    let currentModalColId = null;
+    let currentModalColorIdx = 0;
 
     let scale = 1;
     let panX = 0;
@@ -1023,6 +1067,8 @@
     let isDragging = false;
     let dragStartX = 0;
     let dragStartY = 0;
+    let swipeStartX = 0;
+    let swipeStartY = 0;
     let pinchStartDist = 0;
     let pinchStartScale = 1;
 
@@ -1046,6 +1092,25 @@
       applyTransform();
     }
 
+    function stepModalColor(delta) {
+      const col = collections.find((item) => item.id === currentModalColId);
+      if (!col || !col.colors || col.colors.length <= 1) return;
+      const total = col.colors.length;
+      const nextIdx = (currentModalColorIdx + delta + total) % total;
+      openDetailModal(col.id, nextIdx);
+      renderCatalog();
+    }
+
+    prevColorBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      stepModalColor(-1);
+    });
+
+    nextColorBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      stepModalColor(1);
+    });
+
     function openDetailModal(colId, colorIdx) {
       const col = collections.find((item) => item.id === colId);
       if (!col) return;
@@ -1053,7 +1118,13 @@
       const safeIdx = Math.max(0, Math.min(colorIdx, colors.length - 1));
       const colorObj = colors[safeIdx];
 
+      currentModalColId = col.id;
+      currentModalColorIdx = safeIdx;
       activeColorIndexMap[col.id] = safeIdx;
+
+      const showNav = colors.length > 1;
+      prevColorBtn.style.display = showNav ? 'inline-flex' : 'none';
+      nextColorBtn.style.display = showNav ? 'inline-flex' : 'none';
 
       detailModalTitle.textContent = `${col.name} — ${colorObj.name}`;
       detailCollectionName.textContent = col.name;
@@ -1113,10 +1184,14 @@
         isDragging = false;
         pinchStartDist = getTouchDistance(e.touches[0], e.touches[1]);
         pinchStartScale = scale;
-      } else if (e.touches.length === 1 && scale > 1) {
-        isDragging = true;
-        dragStartX = e.touches[0].clientX - panX;
-        dragStartY = e.touches[0].clientY - panY;
+      } else if (e.touches.length === 1) {
+        swipeStartX = e.touches[0].clientX;
+        swipeStartY = e.touches[0].clientY;
+        if (scale > 1) {
+          isDragging = true;
+          dragStartX = e.touches[0].clientX - panX;
+          dragStartY = e.touches[0].clientY - panY;
+        }
       }
     }, { passive: true });
 
@@ -1135,15 +1210,29 @@
 
     zoomViewport.addEventListener('touchend', (e) => {
       if (e.touches.length < 2) pinchStartDist = 0;
+
+      if (e.changedTouches.length === 1 && scale === 1 && !isDragging) {
+        const dx = e.changedTouches[0].clientX - swipeStartX;
+        const dy = e.changedTouches[0].clientY - swipeStartY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          if (dx < 0) stepModalColor(1);
+          else stepModalColor(-1);
+        }
+      }
+
       if (e.touches.length === 0) isDragging = false;
     });
 
     zoomViewport.addEventListener('pointerdown', (e) => {
-      if (e.pointerType === 'touch' || scale <= 1) return;
-      isDragging = true;
-      dragStartX = e.clientX - panX;
-      dragStartY = e.clientY - panY;
-      zoomViewport.setPointerCapture(e.pointerId);
+      if (e.pointerType === 'touch') return;
+      swipeStartX = e.clientX;
+      swipeStartY = e.clientY;
+      if (scale > 1) {
+        isDragging = true;
+        dragStartX = e.clientX - panX;
+        dragStartY = e.clientY - panY;
+        zoomViewport.setPointerCapture(e.pointerId);
+      }
     });
 
     zoomViewport.addEventListener('pointermove', (e) => {
@@ -1155,6 +1244,14 @@
 
     zoomViewport.addEventListener('pointerup', (e) => {
       if (e.pointerType === 'touch') return;
+      if (!isDragging && scale === 1) {
+        const dx = e.clientX - swipeStartX;
+        const dy = e.clientY - swipeStartY;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          if (dx < 0) stepModalColor(1);
+          else stepModalColor(-1);
+        }
+      }
       isDragging = false;
       if (zoomViewport.hasPointerCapture(e.pointerId)) {
         zoomViewport.releasePointerCapture(e.pointerId);
